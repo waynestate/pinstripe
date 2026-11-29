@@ -4,6 +4,7 @@ All notable changes to Pinstripe are documented here.
 
 ## Unreleased
 
+- Security: symfony/routing 7.4.24, symfony/http-kernel and symfony/http-foundation 7.4.25, symfony/mailer 7.4.24 in the lock (CVE-2026-133746, CVE-2026-133754, CVE-2026-133743, CVE-2026-133751, CVE-2026-133755). Lock only; no code change.
 - Changed: CI follows the stack's D-176 pipeline shape on Preflight 0.13.0. A push runs the fast tier (composer ci, the audits, PROCTOR, the secret scan, the WayneUI copies and `npm test` on Node 26). The PHP matrix, the a11y check (now axe-core 4.14.1), the README art check and `npm test` on Node 22 and 24 run nightly, on tags and on manual runs. Merge-request pipelines are gone, and a new commit cancels the pipeline it replaces.
 
 ## 1.0.0 (2026-11-24)
