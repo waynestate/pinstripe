@@ -66,11 +66,14 @@ final class Baseline
      * Count the ignored errors in $path as it was committed at git ref $ref.
      *
      * $path is relative to the repository root, exactly as `git show` reads
-     * it, so run this from anywhere inside the repository.
+     * it. When $cwd is null, the repository is expected in the current
+     * working directory; pass it explicitly when the process has chdir()ed,
+     * because on a thread-safe (ZTS) PHP the child never sees a chdir() done
+     * in this process.
      */
-    public static function countAtRef(string $path, string $ref): int
+    public static function countAtRef(string $path, string $ref, ?string $cwd = null): int
     {
-        return self::countContents(self::gitShow($ref, $path), $ref . ':' . $path);
+        return self::countContents(self::gitShow($ref, $path, $cwd), $ref . ':' . $path);
     }
 
     /**
@@ -174,17 +177,27 @@ final class Baseline
     }
 
     /**
-     * Run `git show <ref>:<path>` without a shell, on every OS.
+     * Run `git show <ref>:<path>` without a shell, on every OS, in $cwd.
+     *
+     * The directory always goes to proc_open as its own argument: on a
+     * thread-safe (ZTS) PHP a chdir() in this process never reaches the
+     * child, so inheriting the working directory is not an option.
      */
-    private static function gitShow(string $ref, string $path): string
+    private static function gitShow(string $ref, string $path, ?string $cwd = null): string
     {
+        $cwd ??= getcwd();
+        if ($cwd === false) {
+            throw new BaselineException("could not determine the working directory for git show {$ref}:{$path}.");
+        }
+
         $process = proc_open(
             ['git', 'show', $ref . ':' . $path],
             [
                 1 => ['pipe', 'w'],
                 2 => ['pipe', 'w'],
             ],
-            $pipes
+            $pipes,
+            $cwd
         );
 
         if (!is_resource($process)) {

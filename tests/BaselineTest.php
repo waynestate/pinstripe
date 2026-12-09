@@ -324,13 +324,28 @@ final class BaselineTest extends TestCase
         // The working file grows past the committed one.
         $this->assertNotFalse(file_put_contents($dir . '/phpstan-baseline.neon', $this->neonBaseline(5)));
 
+        $this->assertSame(2, Baseline::countAtRef('phpstan-baseline.neon', $sha, $dir));
+        $this->assertSame(5, Baseline::countFile($dir . '/phpstan-baseline.neon'));
+    }
+
+    /**
+     * Regression for thread-safe (ZTS) PHP, where a chdir() in the process
+     * never reaches a child process: countAtRef must hand the directory it
+     * works in to git explicitly, so a caller that chdir()ed into the
+     * repository still gets the baseline from that repository, not from
+     * wherever the process started.
+     */
+    public function testCountAtRefReachesTheRepositoryAfterAChdir(): void
+    {
+        $dir = $this->createRepo();
+        $sha = $this->commitFile($dir, 'phpstan-baseline.neon', $this->neonBaseline(2));
+
         $previous = getcwd();
         $this->assertIsString($previous);
         chdir($dir);
 
         try {
             $this->assertSame(2, Baseline::countAtRef('phpstan-baseline.neon', $sha));
-            $this->assertSame(5, Baseline::countFile('phpstan-baseline.neon'));
         } finally {
             chdir($previous);
         }
