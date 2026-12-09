@@ -44,6 +44,7 @@
 <p>All notable changes to Pinstripe are documented here.</p>
 <h2 id="unreleased"><span class="docs-heading-tail"><span>Unreleased</span><a class="docs-heading-link" aria-label="Link to this section" href="#unreleased">#</a></span></h2>
 <ul>
+<li>Changed: CI pins Preflight 0.14.0 (every component) and adds the nodev-smoke component; its composer-audit lock check is on by default.</li>
 <li>Changed: CI pins Preflight 0.13.2 (every component); the a11y image and the Playwright pins move to 1.65.2.</li>
 <li>Changed: CI pins Preflight 0.13.1 (was 0.13.0). The a11y component's Playwright image moves to v1.65.1-noble and its axe-playwright default to 4.14.1; Pinstripe sets no a11y inputs, so nothing else changes.</li>
 <li>Security: symfony/routing 7.4.24, symfony/http-kernel and symfony/http-foundation 7.4.25, symfony/mailer 7.4.24 in the lock (CVE-2026-133746, CVE-2026-133754, CVE-2026-133743, CVE-2026-133751, CVE-2026-133755). Lock only; no code change.</li>
