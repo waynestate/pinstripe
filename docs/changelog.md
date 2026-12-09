@@ -12,6 +12,7 @@ All notable changes to Pinstripe are documented here.
 ## Unreleased
 
 - Fixed: `pinstripe-baseline check --against=<ref>` failed on a thread-safe (ZTS) PHP, where the chdir() into the repository never reached the git show child; `Baseline::countAtRef` now takes an optional directory (defaulting to the current working directory) and hands it to the child explicitly.
+- Changed: CI pins Preflight 0.15.0 (every component); the php-test matrix now includes PHP 8.6.
 - Changed: CI pins Preflight 0.14.0 (every component) and adds the nodev-smoke component; its composer-audit lock check is on by default.
 - Changed: CI pins Preflight 0.13.2 (every component); the a11y image and the Playwright pins move to 1.65.2.
 - Changed: CI pins Preflight 0.13.1 (was 0.13.0). The a11y component's Playwright image moves to v1.65.1-noble and its axe-playwright default to 4.14.1; Pinstripe sets no a11y inputs, so nothing else changes.

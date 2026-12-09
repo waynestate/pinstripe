@@ -456,7 +456,7 @@ $ npm ci
 $ npm test
 ```
 
-CI runs this on PHP 8.3, 8.4 and 8.5.
+CI runs this on PHP 8.3, 8.4, 8.5 and 8.6.
 
 The whole wardrobe
 
