@@ -486,6 +486,8 @@ Most of the stack's PHP projects check their own code with Pinstripe. WELD start
   Carries the release
 - [Parity](https://parity.apps.wayne.edu/)
   Citadel on your computer
+- PEREGRINE
+  Markdown to accessible PDF
 - [Rollcall](https://rollcall.apps.wayne.edu/)
   Every app answers present
 - [ADVISOR](https://advisor.apps.wayne.edu/)

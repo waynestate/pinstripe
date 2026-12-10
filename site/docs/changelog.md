@@ -12,6 +12,7 @@ All notable changes to Pinstripe are documented here.
 
 ## Unreleased [#](https://pinstripe.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Docs: PEREGRINE joins the cast lists (in development, no release or site yet).
 - Changed: Squire kit 0.13.1, fallback base on PHP 8.6.
 - Fixed: `pinstripe-baseline check --against=<ref>` failed on a thread-safe (ZTS) PHP, where the chdir() into the repository never reached the git show child; `Baseline::countAtRef` now takes an optional directory (defaulting to the current working directory) and hands it to the child explicitly.
 - Changed: CI pins Preflight 0.15.0 (every component); the php-test matrix now includes PHP 8.6.
