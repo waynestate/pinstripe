@@ -701,6 +701,7 @@ Nothing on the cutting table right now: the banned calls link to their CREED rul
   <a href="https://github.com/waynestate/sourdough" title="Sourdough"><img src="docs/readme/cast/sourdough.png" width="48" alt="Sourdough"></a>
   <a href="https://github.com/waynestate/squire" title="Squire"><img src="docs/readme/cast/squire.png" width="48" alt="Squire"></a>
   <a href="https://git.wayne.edu/enterprise-apps/parity" title="Parity"><img src="docs/readme/cast/parity.png" width="48" alt="Parity"></a>
+  <img src="docs/readme/cast/peregrine.png" width="48" alt="PEREGRINE" title="PEREGRINE">
   <a href="https://github.com/waynestate/preflight" title="Preflight"><img src="docs/readme/cast/preflight.png" width="48" alt="Preflight"></a>
   <a href="https://github.com/waynestate/pinstripe" title="Pinstripe"><img src="docs/readme/cast/pinstripe.png" width="48" alt="Pinstripe"></a>
   <a href="https://github.com/waynestate/booster" title="Booster"><img src="docs/readme/cast/booster.png" width="48" alt="Booster"></a>
@@ -710,7 +711,7 @@ Nothing on the cutting table right now: the banned calls link to their CREED rul
   <a href="https://github.com/waynestate/weld" title="WELD"><img src="docs/readme/cast/weld.png" width="48" alt="WELD"></a>
 </div>
 
-<div align="center"><sub>Fifteen parts, one fitting room. The README art is cut from the front page by
+<div align="center"><sub>Sixteen parts, one fitting room. The README art is cut from the front page by
 <a href="scripts/readme-art/README.md"><code>scripts/readme-art</code></a>; no suit was harmed, and every hem was pinned first.</sub></div>
 
 Found a security problem? See [SECURITY.md](SECURITY.md); please do not open a public issue.
