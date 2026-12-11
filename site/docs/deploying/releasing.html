@@ -58,13 +58,13 @@
 <p>Tag <code>X.Y.Z</code> (no <code>v</code>) on git.wayne.edu. The push mirror carries the tag to GitHub, and Packagist picks it up from there.</p>
 </li>
 <li>
-<p><strong>npm is published by hand,</strong> after the tag, from a clean checkout of the tagged commit, by an owner of the <code>@waynestate</code> npm scope with two-factor auth:</p>
+<p><strong>npm is published by the tag pipeline.</strong> The <code>npm-publish</code> job runs on tag pipelines only, after the tests, and publishes <code>@waynestate/pinstripe</code> at the tag's version. It checks that <code>package.json</code> carries the tag's version, skips cleanly when that version is already on npm, and fails with a plain message while <code>NPM_TOKEN</code> is unset. To set it up once: an owner of the <code>@waynestate</code> npm scope creates an automation token on npmjs.com (Access Tokens, Generate New Token, Granular or Classic &quot;Automation&quot;, read and write on <code>@waynestate/pinstripe</code>; an automation token skips two-factor prompts), then adds it under Settings, CI/CD, Variables on git.wayne.edu as <code>NPM_TOKEN</code>, with <strong>Protected</strong> and <strong>Masked</strong> on (tags are protected, so the variable reaches tag pipelines). Then retry the <code>npm-publish</code> job on the tag pipeline. Publishing cannot be undone, so check what is on npm first with <code>npm view @waynestate/pinstripe version</code>. By hand, from a clean checkout of the tagged commit, by an owner with two-factor auth, the same release goes out with:</p>
 <pre tabindex="0"><code>npm ci --ignore-scripts
 npm test
 npm pack --dry-run
 npm publish --access public
 </code></pre>
-<p><code>npm pack --dry-run</code> should list only <code>eslint/</code>, <code>prettier/</code>, <code>LICENSE</code>, <code>README.md</code> and <code>package.json</code>. Publishing cannot be undone, so check the version first with <code>npm view @waynestate/pinstripe version</code>.</p>
+<p><code>npm pack --dry-run</code> should list only <code>eslint/</code>, <code>prettier/</code>, <code>LICENSE</code>, <code>README.md</code> and <code>package.json</code>.</p>
 </li>
 <li>
 <p>A release needs a maintainer's approval. Never move or delete a published tag.</p>

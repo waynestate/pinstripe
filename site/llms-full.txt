@@ -61,7 +61,7 @@ canonical repository first (it asks for your git.wayne.edu sign-in), then run th
 composer config repositories.pinstripe vcs https://git.wayne.edu/enterprise-apps/pinstripe.git
 ```
 
-The npm package, `@waynestate/pinstripe`, is published by hand after each tag; `npm view @waynestate/pinstripe version`
+The npm package, `@waynestate/pinstripe`, is published by the tag pipeline after each tag; `npm view @waynestate/pinstripe version`
 shows where it is. The ESLint and Prettier presets have not changed since 0.1.4, so any version from 0.1.4 up is
 today's cut.
 
@@ -1229,6 +1229,10 @@ All notable changes to Pinstripe are documented here.
 
 ### Unreleased [#](https://pinstripe.apps.wayne.edu/docs/changelog.html#unreleased)
 
+### 1.0.0 (2026-12-10) [#](https://pinstripe.apps.wayne.edu/docs/changelog.html#1-0-0-2026-12-10)
+
+- Added: an `npm-publish` CI job that runs on tag pipelines only, after the tests, and publishes `@waynestate/pinstripe` to npm from a digest-pinned Node 24 image. It checks `package.json` against the tag, skips a version already on npm, and fails with the fix in its message while the protected, masked `NPM_TOKEN` variable is unset (MAINTAINING.md and the Releasing page say how to create the token and retry the job). npm was published by hand until now.
+- Release: 1.0.0 is cut on 2026-12-10. The 1.0.0 prepared on 2026-11-24 was never tagged, so `composer require waynestate/pinstripe:^1.0` could not resolve until now.
 - Changed: PEREGRINE's cast mark is now the rounded tile rendered from its traced app icon (`site/assets/marks/peregrine.png`, and the README cast tile where there is one), so it sits in the cast like its neighbors instead of as a square. Same falcon, better posture.
 - Docs: PEREGRINE joins the cast lists (in development, no release or site yet).
 - Changed: Squire kit 0.13.1, fallback base on PHP 8.6.
@@ -1239,9 +1243,6 @@ All notable changes to Pinstripe are documented here.
 - Changed: CI pins Preflight 0.13.1 (was 0.13.0). The a11y component's Playwright image moves to v1.65.1-noble and its axe-playwright default to 4.14.1; Pinstripe sets no a11y inputs, so nothing else changes.
 - Security: symfony/routing 7.4.24, symfony/http-kernel and symfony/http-foundation 7.4.25, symfony/mailer 7.4.24 in the lock (CVE-2026-133746, CVE-2026-133754, CVE-2026-133743, CVE-2026-133751, CVE-2026-133755). Lock only; no code change.
 - Changed: CI follows the stack's D-176 pipeline shape on Preflight 0.13.0. A push runs the fast tier (composer ci, the audits, PROCTOR, the secret scan, the WayneUI copies and `npm test` on Node 26). The PHP matrix, the a11y check (now axe-core 4.14.1), the README art check and `npm test` on Node 22 and 24 run nightly, on tags and on manual runs. Merge-request pipelines are gone, and a new commit cancels the pipeline it replaces.
-
-### 1.0.0 (2026-11-24) [#](https://pinstripe.apps.wayne.edu/docs/changelog.html#1-0-0-2026-11-24)
-
 - 1.0.0: known open questions are listed in OPEN_QUESTIONS.md and none gates 1.0.
 - Changed: CI pins Preflight 0.12.0 (components and the a11y checker copy). The php-test component now also runs an advisory PHP 8.6 job that may fail and never gates the pipeline.
 - Docs: SECURITY.md says how to report a vulnerability privately.
@@ -1436,7 +1437,7 @@ docker run --rm -v "${PWD}:/app" -w /app composer:2.11.1@sha256:8de2184c6de224f4
 
 ### CI [#](https://pinstripe.apps.wayne.edu/docs/contributing.html#ci)
 
-- **GitLab:** Preflight's `php-test` (PHP 8.3, 8.4, 8.5, 8.6), `composer-audit`, `proctor` (on `deploy/`) and `a11y` (on `site/`) components, pinned to 0.12.0, plus `composer-ci`, `npm-test` (Node 22, 24 and 26) and `wayneui-copies` jobs.
+- **GitLab:** Preflight's `php-test` (PHP 8.3, 8.4, 8.5, 8.6), `composer-audit`, `proctor` (on `deploy/`) and `a11y` (on `site/`) components, pinned to 0.15.0, plus `composer-ci`, `npm-test` (Node 22, 24 and 26), `wayneui-copies` and, on tags only, `npm-publish` jobs.
 - Green means `composer ci` passed on all four PHP versions and `npm test` passed on Node 22, 24 and 26.
 
 ### Changing a preset [#](https://pinstripe.apps.wayne.edu/docs/contributing.html#changing-a-preset)
@@ -1469,14 +1470,14 @@ This page sets out the steps to release Pinstripe, from the CHANGELOG to the npm
 3. `composer ci` and `npm test` green locally, then the git.wayne.edu pipeline green for that commit.
 4. Run a secrets scan of the history and check that nothing internal is in the tree.
 5. Tag `X.Y.Z` (no `v`) on git.wayne.edu. The push mirror carries the tag to GitHub, and Packagist picks it up from there.
-6. **npm is published by hand,** after the tag, from a clean checkout of the tagged commit, by an owner of the `@waynestate` npm scope with two-factor auth:
+6. **npm is published by the tag pipeline.** The `npm-publish` job runs on tag pipelines only, after the tests, and publishes `@waynestate/pinstripe` at the tag's version. It checks that `package.json` carries the tag's version, skips cleanly when that version is already on npm, and fails with a plain message while `NPM_TOKEN` is unset. To set it up once: an owner of the `@waynestate` npm scope creates an automation token on npmjs.com (Access Tokens, Generate New Token, Granular or Classic "Automation", read and write on `@waynestate/pinstripe`; an automation token skips two-factor prompts), then adds it under Settings, CI/CD, Variables on git.wayne.edu as `NPM_TOKEN`, with **Protected** and **Masked** on (tags are protected, so the variable reaches tag pipelines). Then retry the `npm-publish` job on the tag pipeline. Publishing cannot be undone, so check what is on npm first with `npm view @waynestate/pinstripe version`. By hand, from a clean checkout of the tagged commit, by an owner with two-factor auth, the same release goes out with:
    ```
    npm ci --ignore-scripts
    npm test
    npm pack --dry-run
    npm publish --access public
    ```
-   `npm pack --dry-run` should list only `eslint/`, `prettier/`, `LICENSE`, `README.md` and `package.json`. Publishing cannot be undone, so check the version first with `npm view @waynestate/pinstripe version`.
+   `npm pack --dry-run` should list only `eslint/`, `prettier/`, `LICENSE`, `README.md` and `package.json`.
 7. A release needs a maintainer's approval. Never move or delete a published tag.
 
 Warning
@@ -1690,7 +1691,7 @@ Pinstripe loads its PHPStan rules through `phpstan/extension-installer`, and Com
 composer config repositories.pinstripe vcs https://git.wayne.edu/enterprise-apps/pinstripe.git
 ```
 
-The npm package, `@waynestate/pinstripe`, is published by hand after each tag; `npm view @waynestate/pinstripe version` shows where it is. The ESLint and Prettier presets have not changed since 0.1.4, so any version from 0.1.4 up is today's cut.
+The npm package, `@waynestate/pinstripe`, is published by the tag pipeline after each tag; `npm view @waynestate/pinstripe version` shows where it is. The ESLint and Prettier presets have not changed since 0.1.4, so any version from 0.1.4 up is today's cut.
 
 ### Point PHPStan at the raw config [#](https://pinstripe.apps.wayne.edu/docs/guides/raw-php.html#point-phpstan-at-the-raw-config)
 
@@ -2093,7 +2094,7 @@ composer analyse
 
 ### Status [#](https://pinstripe.apps.wayne.edu/docs/#status)
 
-The repository is at version 1.0.0: every cut bans SQL joined from strings, TLS checks turned off and leftover debug calls ([Banned calls](https://pinstripe.apps.wayne.edu/docs/reference/banned-calls.html)), and `^1.0` installs it. Packagist reads the GitHub mirror, which can trail a release; the [Raw PHP guide](https://pinstripe.apps.wayne.edu/docs/guides/raw-php.html#add-the-dependency) shows the one line that installs it from git.wayne.edu meanwhile. The npm package, `@waynestate/pinstripe`, follows each tag at the same version, published by hand; its ESLint and Prettier presets have not changed since 0.1.4. The canonical repository is on git.wayne.edu; GitHub is a read-only push mirror of it, and Packagist and npm read from it. The agent-ready site ships a plain-text twin for machines: [llms.txt](https://pinstripe.apps.wayne.edu/llms.txt).
+The repository is at version 1.0.0: every cut bans SQL joined from strings, TLS checks turned off and leftover debug calls ([Banned calls](https://pinstripe.apps.wayne.edu/docs/reference/banned-calls.html)), and `^1.0` installs it. Packagist reads the GitHub mirror, which can trail a release; the [Raw PHP guide](https://pinstripe.apps.wayne.edu/docs/guides/raw-php.html#add-the-dependency) shows the one line that installs it from git.wayne.edu meanwhile. The npm package, `@waynestate/pinstripe`, follows each tag at the same version, published by the tag pipeline; its ESLint and Prettier presets have not changed since 0.1.4. The canonical repository is on git.wayne.edu; GitHub is a read-only push mirror of it, and Packagist and npm read from it. The agent-ready site ships a plain-text twin for machines: [llms.txt](https://pinstripe.apps.wayne.edu/llms.txt).
 
 ### Related [#](https://pinstripe.apps.wayne.edu/docs/#related)
 
@@ -2514,7 +2515,7 @@ This page walks through each released version of Pinstripe, what changed for con
 
 A stricter preset breaks consumers' builds. Pinstripe ships such a change in a minor version, not a major one, so you opt in by updating the package. When a version below marks a change as breaking, it is a stricter preset taking effect in your app the moment you update to it; hold the current version until you are ready.
 
-### 1.0.0 (2026-11-24) [#](https://pinstripe.apps.wayne.edu/docs/upgrading.html#1-0-0-2026-11-24)
+### 1.0.0 (2026-12-10) [#](https://pinstripe.apps.wayne.edu/docs/upgrading.html#1-0-0-2026-12-10)
 
 No action needed for apps already on 0.4.0: 1.0.0 changes no rule or config, and nothing in the [changelog](https://pinstripe.apps.wayne.edu/docs/changelog.html) section for it asks an app to do anything. The update notice `pinstripe-baseline` now prints is one line on stderr, silent in CI, and never changes an exit code, so even that needs no action. Your constraint is `^0.4`, which does not allow 1.0.0, so nothing moves until you run `composer require --dev waynestate/pinstripe:^1.0`; when you do, `composer analyse` reports exactly what it did on 0.4.0. The open questions the release carries are listed in [Open questions](https://git.wayne.edu/enterprise-apps/pinstripe/-/blob/main/OPEN_QUESTIONS.md), and none gates 1.0.
 
