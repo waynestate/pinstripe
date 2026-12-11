@@ -27,7 +27,7 @@ Pinstripe loads its PHPStan rules through `phpstan/extension-installer`, and Com
 composer config repositories.pinstripe vcs https://git.wayne.edu/enterprise-apps/pinstripe.git
 ```
 
-The npm package, `@waynestate/pinstripe`, is published by the tag pipeline after each tag; `npm view @waynestate/pinstripe version` shows where it is. The ESLint and Prettier presets have not changed since 0.1.4, so any version from 0.1.4 up is today's cut.
+The npm package, `@waynestate/pinstripe`, is staged by a tag-only workflow on the mirror and approved by an owner after each tag; `npm view @waynestate/pinstripe version` shows where it is. The ESLint and Prettier presets have not changed since 0.1.4, so any version from 0.1.4 up is today's cut.
 
 ## Point PHPStan at the raw config [#](https://pinstripe.apps.wayne.edu/docs/guides/raw-php.html#point-phpstan-at-the-raw-config)
 

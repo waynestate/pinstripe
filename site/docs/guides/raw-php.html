@@ -53,7 +53,7 @@ If Composer stops because a package your app already locks (often an older PHPSt
 <!-- docs-test: skip runs in the app, not in this repo -->
 <pre tabindex="0"><code class="language-bash">composer config repositories.pinstripe vcs https://git.wayne.edu/enterprise-apps/pinstripe.git
 </code></pre>
-<p>The npm package, <code>@waynestate/pinstripe</code>, is published by the tag pipeline after each tag; <code>npm view @waynestate/pinstripe version</code> shows where it is. The ESLint and Prettier presets have not changed since 0.1.4, so any version from 0.1.4 up is today's cut.</p>
+<p>The npm package, <code>@waynestate/pinstripe</code>, is staged by a tag-only workflow on the mirror and approved by an owner after each tag; <code>npm view @waynestate/pinstripe version</code> shows where it is. The ESLint and Prettier presets have not changed since 0.1.4, so any version from 0.1.4 up is today's cut.</p>
 <h2 id="point-phpstan-at-the-raw-config">Point PHPStan at the raw <span class="docs-heading-tail"><span>config</span><a class="docs-heading-link" aria-label="Link to this section" href="#point-phpstan-at-the-raw-config">#</a></span></h2>
 <p><code>phpstan.neon</code>:</p>
 <pre tabindex="0"><code class="language-neon">includes:
