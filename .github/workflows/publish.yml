@@ -1,0 +1,49 @@
+# Stages @waynestate/pinstripe on npm when a release tag reaches this mirror, through npm trusted
+# publishing (OIDC): no token or secret exists anywhere. `npm stage publish` only stages the release;
+# an owner approves it on npmjs.com with two-factor auth. This workflow publishes and nothing else:
+# every check runs on git.wayne.edu (D-069), and a release has already passed them before it is tagged.
+# Tags are plain X.Y.Z, no v.
+name: Stage npm publish
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  stage-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Trusted publishing needs npm 11.5.1 or newer
+        run: |
+          if [ "$(printf '%s\n' 11.5.1 "$(npm --version)" | sort -V | head -n1)" != "11.5.1" ]; then
+            npm install -g npm@latest
+          fi
+          npm --version
+      - run: npm ci
+      - run: npm test
+      - name: package.json version must equal the tag
+        run: |
+          pkg_version=$(node -p "require('./package.json').version")
+          if [ "$pkg_version" != "$GITHUB_REF_NAME" ]; then
+            echo "package.json version $pkg_version does not match the tag $GITHUB_REF_NAME: fix the version, then cut a new tag." >&2
+            exit 1
+          fi
+      - name: Stage the publish
+        run: |
+          published=$(npm view "@waynestate/pinstripe@$GITHUB_REF_NAME" version 2>/dev/null || true)
+          if [ "$published" = "$GITHUB_REF_NAME" ]; then
+            echo "@waynestate/pinstripe@$GITHUB_REF_NAME is already on npm: nothing to stage."
+            exit 0
+          fi
+          npm stage publish --access public

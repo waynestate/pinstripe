@@ -6,7 +6,7 @@ All notable changes to Pinstripe are documented here.
 
 ## 1.0.0 (2026-12-10)
 
-- Added: an `npm-publish` CI job that runs on tag pipelines only, after the tests, and publishes `@waynestate/pinstripe` to npm from a digest-pinned Node 24 image. It checks `package.json` against the tag, skips a version already on npm, and fails with the fix in its message while the protected, masked `NPM_TOKEN` variable is unset (MAINTAINING.md and the Releasing page say how to create the token and retry the job). npm was published by hand until now.
+- Added: a tag-only GitHub Actions workflow on the mirror (`.github/workflows/publish.yml`) that stages the npm publish through trusted publishing (OIDC); checks still run on git.wayne.edu only. An owner approves each staged release on npmjs.com, and no token or secret exists. MAINTAINING.md and the Releasing page say how to set up the trusted publisher.
 - Release: 1.0.0 is cut on 2026-12-10. The 1.0.0 prepared on 2026-11-24 was never tagged, so `composer require waynestate/pinstripe:^1.0` could not resolve until now.
 - Changed: PEREGRINE's cast mark is now the rounded tile rendered from its traced app icon (`site/assets/marks/peregrine.png`, and the README cast tile where there is one), so it sits in the cast like its neighbors instead of as a square. Same falcon, better posture.
 - Docs: PEREGRINE joins the cast lists (in development, no release or site yet).
