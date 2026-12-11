@@ -11,6 +11,8 @@ All notable changes to Pinstripe are documented here.
 
 ## Unreleased
 
+- Changed: PEREGRINE is out (0.1.0), so it joins the cast as a full member: its README cast tile links to its repository on git.wayne.edu (it was a bare image, so it could not be clicked), and its tag on the front page's rail links to peregrine.apps.wayne.edu.
+
 ## 1.0.0 (2026-12-10)
 
 - Added: a tag-only GitHub Actions workflow on the mirror (`.github/workflows/publish.yml`) that stages the npm publish through trusted publishing (OIDC); checks still run on git.wayne.edu only. An owner approves each staged release on npmjs.com, and no token or secret exists. MAINTAINING.md and the Releasing page say how to set up the trusted publisher.
