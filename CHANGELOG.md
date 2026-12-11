@@ -4,6 +4,10 @@ All notable changes to Pinstripe are documented here.
 
 ## Unreleased
 
+## 1.0.0 (2026-12-10)
+
+- Added: an `npm-publish` CI job that runs on tag pipelines only, after the tests, and publishes `@waynestate/pinstripe` to npm from a digest-pinned Node 24 image. It checks `package.json` against the tag, skips a version already on npm, and fails with the fix in its message while the protected, masked `NPM_TOKEN` variable is unset (MAINTAINING.md and the Releasing page say how to create the token and retry the job). npm was published by hand until now.
+- Release: 1.0.0 is cut on 2026-12-10. The 1.0.0 prepared on 2026-11-24 was never tagged, so `composer require waynestate/pinstripe:^1.0` could not resolve until now.
 - Changed: PEREGRINE's cast mark is now the rounded tile rendered from its traced app icon (`site/assets/marks/peregrine.png`, and the README cast tile where there is one), so it sits in the cast like its neighbors instead of as a square. Same falcon, better posture.
 - Docs: PEREGRINE joins the cast lists (in development, no release or site yet).
 - Changed: Squire kit 0.13.1, fallback base on PHP 8.6.
@@ -14,9 +18,6 @@ All notable changes to Pinstripe are documented here.
 - Changed: CI pins Preflight 0.13.1 (was 0.13.0). The a11y component's Playwright image moves to v1.65.1-noble and its axe-playwright default to 4.14.1; Pinstripe sets no a11y inputs, so nothing else changes.
 - Security: symfony/routing 7.4.24, symfony/http-kernel and symfony/http-foundation 7.4.25, symfony/mailer 7.4.24 in the lock (CVE-2026-133746, CVE-2026-133754, CVE-2026-133743, CVE-2026-133751, CVE-2026-133755). Lock only; no code change.
 - Changed: CI follows the stack's D-176 pipeline shape on Preflight 0.13.0. A push runs the fast tier (composer ci, the audits, PROCTOR, the secret scan, the WayneUI copies and `npm test` on Node 26). The PHP matrix, the a11y check (now axe-core 4.14.1), the README art check and `npm test` on Node 22 and 24 run nightly, on tags and on manual runs. Merge-request pipelines are gone, and a new commit cancels the pipeline it replaces.
-
-## 1.0.0 (2026-11-24)
-
 - 1.0.0: known open questions are listed in OPEN_QUESTIONS.md and none gates 1.0.
 - Changed: CI pins Preflight 0.12.0 (components and the a11y checker copy). The php-test component now also runs an advisory PHP 8.6 job that may fail and never gates the pipeline.
 - Docs: SECURITY.md says how to report a vulnerability privately.
