@@ -29,7 +29,7 @@ If Composer stops because a package your app already locks (often an older PHPSt
 composer config repositories.pinstripe vcs https://git.wayne.edu/enterprise-apps/pinstripe.git
 ```
 
-The npm package, `@waynestate/pinstripe`, is published by hand after each tag; `npm view @waynestate/pinstripe version` shows where it is. The ESLint and Prettier presets have not changed since 0.1.4, so any version from 0.1.4 up is today's cut.
+The npm package, `@waynestate/pinstripe`, is published by the tag pipeline after each tag; `npm view @waynestate/pinstripe version` shows where it is. The ESLint and Prettier presets have not changed since 0.1.4, so any version from 0.1.4 up is today's cut.
 
 ## Point PHPStan at the raw config
 

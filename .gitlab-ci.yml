@@ -122,3 +122,36 @@ readme-art:
   script:
     - npm --prefix scripts/readme-art ci --no-audit --no-fund
     - node scripts/readme-art/build.mjs --check
+
+# Publishes @waynestate/pinstripe to npm, on tag pipelines only. composer ci (PackageVersionTest) already
+# fails a tag whose package.json version differs; this job repeats the cheap check. It needs a protected,
+# masked NPM_TOKEN variable (an npm automation token; see MAINTAINING.md). With no token it fails with
+# the fix in its message, and retrying the job after the variable is added publishes. A version already
+# on npm is skipped, so a retry is safe.
+npm-publish:
+  stage: deploy
+  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/node:24-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+  interruptible: false
+  rules:
+    - if: $CI_COMMIT_TAG
+  script:
+    - |
+      pkg_version=$(node -p "require('./package.json').version")
+      if [ "$pkg_version" != "$CI_COMMIT_TAG" ]; then
+        echo "package.json version $pkg_version does not match the tag $CI_COMMIT_TAG: fix the version, then cut a new tag." >&2
+        exit 1
+      fi
+    - |
+      if [ -z "${NPM_TOKEN:-}" ]; then
+        echo "NPM_TOKEN is unset: add it as a protected, masked variable, then retry this job" >&2
+        exit 1
+      fi
+    - |
+      published=$(npm view "@waynestate/pinstripe@$CI_COMMIT_TAG" version 2>/dev/null || true)
+      if [ "$published" = "$CI_COMMIT_TAG" ]; then
+        echo "@waynestate/pinstripe@$CI_COMMIT_TAG is already on npm: nothing to publish."
+        exit 0
+      fi
+    - printf '%s\n' '//registry.npmjs.org/:_authToken=${NPM_TOKEN}' > .npmrc
+    - npm publish --access public --provenance=false
+    - rm -f .npmrc

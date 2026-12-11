@@ -12,7 +12,7 @@ This page sets out the steps to release Pinstripe, from the CHANGELOG to the npm
 3. `composer ci` and `npm test` green locally, then the git.wayne.edu pipeline green for that commit.
 4. Run a secrets scan of the history and check that nothing internal is in the tree.
 5. Tag `X.Y.Z` (no `v`) on git.wayne.edu. The push mirror carries the tag to GitHub, and Packagist picks it up from there.
-6. **npm is published by hand,** after the tag, from a clean checkout of the tagged commit, by an owner of the `@waynestate` npm scope with two-factor auth:
+6. **npm is published by the tag pipeline.** The `npm-publish` job runs on tag pipelines only, after the tests, and publishes `@waynestate/pinstripe` at the tag's version. It checks that `package.json` carries the tag's version, skips cleanly when that version is already on npm, and fails with a plain message while `NPM_TOKEN` is unset. To set it up once: an owner of the `@waynestate` npm scope creates an automation token on npmjs.com (Access Tokens, Generate New Token, Granular or Classic "Automation", read and write on `@waynestate/pinstripe`; an automation token skips two-factor prompts), then adds it under Settings, CI/CD, Variables on git.wayne.edu as `NPM_TOKEN`, with **Protected** and **Masked** on (tags are protected, so the variable reaches tag pipelines). Then retry the `npm-publish` job on the tag pipeline. Publishing cannot be undone, so check what is on npm first with `npm view @waynestate/pinstripe version`. By hand, from a clean checkout of the tagged commit, by an owner with two-factor auth, the same release goes out with:
 
    ```
    npm ci --ignore-scripts
@@ -21,7 +21,7 @@ This page sets out the steps to release Pinstripe, from the CHANGELOG to the npm
    npm publish --access public
    ```
 
-   `npm pack --dry-run` should list only `eslint/`, `prettier/`, `LICENSE`, `README.md` and `package.json`. Publishing cannot be undone, so check the version first with `npm view @waynestate/pinstripe version`.
+   `npm pack --dry-run` should list only `eslint/`, `prettier/`, `LICENSE`, `README.md` and `package.json`.
 7. A release needs a maintainer's approval. Never move or delete a published tag.
 
 > [!WARNING]

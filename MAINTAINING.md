@@ -47,8 +47,8 @@ it on Node 22, 24 and 26, so a broken ESLint or Prettier preset fails the build 
 ## CI
 
 - **GitLab:** Preflight's `php-test` (PHP 8.3, 8.4, 8.5, 8.6), `composer-audit`, `proctor` (on `deploy/`) and `a11y`
-  (on `site/`) components, pinned to 0.12.0, plus `composer-ci`, `npm-test` (Node 22, 24 and 26) and
-  `wayneui-copies` jobs.
+  (on `site/`) components, pinned to 0.15.0, plus `composer-ci`, `npm-test` (Node 22, 24 and 26),
+  `wayneui-copies` and, on tags only, `npm-publish` jobs.
 - Green means `composer ci` passed on all four PHP versions and `npm test` passed on Node 22, 24 and 26.
 
 ## Changing a preset
@@ -76,16 +76,16 @@ it on Node 22, 24 and 26, so a broken ESLint or Prettier preset fails the build 
 3. `composer ci` and `npm test` green locally, then the git.wayne.edu pipeline green for that commit.
 4. Run a secrets scan of the history and check that nothing internal is in the tree.
 5. Tag `X.Y.Z` (no `v`) on git.wayne.edu. The push mirror carries the tag to GitHub, and Packagist picks it up from there.
-6. **npm is published by hand,** after the tag, from a clean checkout of the tagged commit, by an owner of the
-   `@waynestate` npm scope with two-factor auth:
+6. **npm is published by the tag pipeline.** The `npm-publish` job runs on tag pipelines only, after the tests, and publishes `@waynestate/pinstripe` at the tag's version. It checks that `package.json` carries the tag's version, skips cleanly when that version is already on npm, and fails with a plain message while `NPM_TOKEN` is unset. To set it up once: an owner of the `@waynestate` npm scope creates an automation token on npmjs.com (Access Tokens, Generate New Token, Granular or Classic "Automation", read and write on `@waynestate/pinstripe`; an automation token skips two-factor prompts), then adds it under Settings, CI/CD, Variables on git.wayne.edu as `NPM_TOKEN`, with **Protected** and **Masked** on (tags are protected, so the variable reaches tag pipelines). Then retry the `npm-publish` job on the tag pipeline. Publishing cannot be undone, so check what is on npm first with `npm view @waynestate/pinstripe version`. By hand, from a clean checkout of the tagged commit, by an owner with two-factor auth, the same release goes out with:
+
    ```
    npm ci --ignore-scripts
    npm test
    npm pack --dry-run
    npm publish --access public
    ```
-   `npm pack --dry-run` should list only `eslint/`, `prettier/`, `LICENSE`, `README.md` and `package.json`. Publishing cannot be
-   undone, so check the version first with `npm view @waynestate/pinstripe version`.
+
+   `npm pack --dry-run` should list only `eslint/`, `prettier/`, `LICENSE`, `README.md` and `package.json`.
 7. A release needs a maintainer's approval. Never move or delete a published tag.
 
 ## The front page

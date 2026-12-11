@@ -76,7 +76,7 @@ canonical repository first (it asks for your git.wayne.edu sign-in), then run th
 composer config repositories.pinstripe vcs https://git.wayne.edu/enterprise-apps/pinstripe.git
 ```
 
-The npm package, `@waynestate/pinstripe`, is published by hand after each tag; `npm view @waynestate/pinstripe version`
+The npm package, `@waynestate/pinstripe`, is published by the tag pipeline after each tag; `npm view @waynestate/pinstripe version`
 shows where it is. The ESLint and Prettier presets have not changed since 0.1.4, so any version from 0.1.4 up is
 today's cut.
 
