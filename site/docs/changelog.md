@@ -12,6 +12,7 @@ All notable changes to Pinstripe are documented here.
 
 ## Unreleased [#](https://pinstripe.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Site: `assets/stack-env.js` knows PEREGRINE, so a pre-production page links PEREGRINE's pre-production site and a dev page links its local `site/` folder. Until now the falcon flew every preview straight to production.
 - Changed: PEREGRINE is out (0.1.0), so it joins the cast as a full member: its README cast tile links to its repository on git.wayne.edu (it was a bare image, so it could not be clicked), and its tag on the front page's rail links to peregrine.apps.wayne.edu.
 
 ## 1.0.0 (2026-12-10) [#](https://pinstripe.apps.wayne.edu/docs/changelog.html#1-0-0-2026-12-10)
