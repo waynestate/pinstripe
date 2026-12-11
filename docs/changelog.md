@@ -11,6 +11,7 @@ All notable changes to Pinstripe are documented here.
 
 ## Unreleased
 
+- Changed: PEREGRINE's cast mark is now the rounded tile rendered from its traced app icon (`site/assets/marks/peregrine.png`, and the README cast tile where there is one), so it sits in the cast like its neighbors instead of as a square. Same falcon, better posture.
 - Docs: PEREGRINE joins the cast lists (in development, no release or site yet).
 - Changed: Squire kit 0.13.1, fallback base on PHP 8.6.
 - Fixed: `pinstripe-baseline check --against=<ref>` failed on a thread-safe (ZTS) PHP, where the chdir() into the repository never reached the git show child; `Baseline::countAtRef` now takes an optional directory (defaulting to the current working directory) and hands it to the child explicitly.
