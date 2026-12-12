@@ -8,10 +8,10 @@
 <meta name="description" content="Pinstripe&#039;s presets run against 82 Wayne State applications on 2026-11-05: what ran, what held, what it caught in Pinstripe itself, what it does not prove, and how to run the same on your app.">
 <meta name="docs-version" content="1.0.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/pinstripe.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/pinstripe.css?v=d5a326ec6c">
 <link rel="alternate" type="text/markdown" href="proof.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -55,46 +55,46 @@
 </thead>
 <tbody>
 <tr>
-<td><code>composer ci</code> (all five)</td>
-<td>2026-11-10</td>
-<td>e42cf2f</td>
-<td>pass: 113 tests, 943 assertions, 1 skipped, exit 0</td>
-<td>74 s</td>
+<td data-label="Check"><code>composer ci</code> (all five)</td>
+<td data-label="Date">2026-11-10</td>
+<td data-label="Commit">e42cf2f</td>
+<td data-label="Result">pass: 113 tests, 943 assertions, 1 skipped, exit 0</td>
+<td data-label="Duration">74 s</td>
 </tr>
 <tr>
-<td><code>composer validate --strict</code></td>
-<td>2026-11-10</td>
-<td>e42cf2f</td>
-<td>pass: composer.json is valid</td>
-<td>1 s</td>
+<td data-label="Check"><code>composer validate --strict</code></td>
+<td data-label="Date">2026-11-10</td>
+<td data-label="Commit">e42cf2f</td>
+<td data-label="Result">pass: composer.json is valid</td>
+<td data-label="Duration">1 s</td>
 </tr>
 <tr>
-<td><code>php bin/agent-ready.php --check</code></td>
-<td>2026-11-10</td>
-<td>e42cf2f</td>
-<td>pass: 23 agent-ready files current</td>
-<td>under 1 s</td>
+<td data-label="Check"><code>php bin/agent-ready.php --check</code></td>
+<td data-label="Date">2026-11-10</td>
+<td data-label="Commit">e42cf2f</td>
+<td data-label="Result">pass: 23 agent-ready files current</td>
+<td data-label="Duration">under 1 s</td>
 </tr>
 <tr>
-<td><code>composer audit</code></td>
-<td>2026-11-10</td>
-<td>e42cf2f</td>
-<td>pass: no security vulnerability advisories found</td>
-<td>under 1 s</td>
+<td data-label="Check"><code>composer audit</code></td>
+<td data-label="Date">2026-11-10</td>
+<td data-label="Commit">e42cf2f</td>
+<td data-label="Result">pass: no security vulnerability advisories found</td>
+<td data-label="Duration">under 1 s</td>
 </tr>
 <tr>
-<td><code>php bin/docs-site.php --check</code></td>
-<td>2026-11-10</td>
-<td>e42cf2f</td>
-<td>pass: 18 docs pages current</td>
-<td>under 1 s</td>
+<td data-label="Check"><code>php bin/docs-site.php --check</code></td>
+<td data-label="Date">2026-11-10</td>
+<td data-label="Commit">e42cf2f</td>
+<td data-label="Result">pass: 18 docs pages current</td>
+<td data-label="Duration">under 1 s</td>
 </tr>
 <tr>
-<td><code>npm test</code> (ESLint and Prettier presets, Node 22)</td>
-<td>2026-11-10</td>
-<td>e42cf2f</td>
-<td>pass: 36 of 36, including the raw-vue and laravel-inertia fixtures</td>
-<td>1 s after <code>npm ci</code></td>
+<td data-label="Check"><code>npm test</code> (ESLint and Prettier presets, Node 22)</td>
+<td data-label="Date">2026-11-10</td>
+<td data-label="Commit">e42cf2f</td>
+<td data-label="Result">pass: 36 of 36, including the raw-vue and laravel-inertia fixtures</td>
+<td data-label="Duration">1 s after <code>npm ci</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -121,10 +121,10 @@
 </thead>
 <tbody>
 <tr>
-<td>82 applications</td>
-<td>0</td>
-<td>81</td>
-<td>1</td>
+<td data-label="Units">82 applications</td>
+<td data-label="Pass">0</td>
+<td data-label="Flagged">81</td>
+<td data-label="Tool error">1</td>
 </tr>
 </tbody>
 </table></div>
@@ -138,20 +138,20 @@
 </thead>
 <tbody>
 <tr>
-<td>Pint</td>
-<td>Ran on all 82 apps and finished on 81, every one with findings: a median of 14 files to restyle, at most 180. The median app took 2 seconds.</td>
+<td data-label="Step">Pint</td>
+<td data-label="What happened">Ran on all 82 apps and finished on 81, every one with findings: a median of 14 files to restyle, at most 180. The median app took 2 seconds.</td>
 </tr>
 <tr>
-<td>Install</td>
-<td>12 of the 51 apps with a <code>composer.json</code> installed Pinstripe, one of them only with <code>-W</code>. The other 39 stopped on the app's own dependencies: 36 install a package from a private Git repository that the run could not reach, 2 need a PHP extension the run did not have, and for 1 Composer refused the update because the app's locked framework has security advisories.</td>
+<td data-label="Step">Install</td>
+<td data-label="What happened">12 of the 51 apps with a <code>composer.json</code> installed Pinstripe, one of them only with <code>-W</code>. The other 39 stopped on the app's own dependencies: 36 install a package from a private Git repository that the run could not reach, 2 need a PHP extension the run did not have, and for 1 Composer refused the update because the app's locked framework has security advisories.</td>
 </tr>
 <tr>
-<td>PHPStan</td>
-<td>Ran on 66 apps (12 inside the app, 54 raw apps from the separate install) and finished on all 66 with errors at level 8: a median of 86, at most 6,721. No crash, no memory limit hit. The median app took 11 seconds. The 16 Laravel apps that could not install were not analysed, because Larastan needs the app's own framework.</td>
+<td data-label="Step">PHPStan</td>
+<td data-label="What happened">Ran on 66 apps (12 inside the app, 54 raw apps from the separate install) and finished on all 66 with errors at level 8: a median of 86, at most 6,721. No crash, no memory limit hit. The median app took 11 seconds. The 16 Laravel apps that could not install were not analysed, because Larastan needs the app's own framework.</td>
 </tr>
 <tr>
-<td>Baselines</td>
-<td>Generated on all 12 apps that installed. With the baseline, PHPStan was green on 10. On the other 2 PHPStan said some errors could not be put into a baseline (classes that extend a class it could not find). <code>pinstripe-baseline count</code> read every baseline, and its count plus the errors PHPStan could not baseline equals PHPStan's total on every app.</td>
+<td data-label="Step">Baselines</td>
+<td data-label="What happened">Generated on all 12 apps that installed. With the baseline, PHPStan was green on 10. On the other 2 PHPStan said some errors could not be put into a baseline (classes that extend a class it could not find). <code>pinstripe-baseline count</code> read every baseline, and its count plus the errors PHPStan could not baseline equals PHPStan's total on every app.</td>
 </tr>
 </tbody>
 </table></div>

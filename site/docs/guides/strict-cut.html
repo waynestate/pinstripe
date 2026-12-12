@@ -8,10 +8,10 @@
 <meta name="description" content="What the strict cut adds on top of the base presets.">
 <meta name="docs-version" content="1.0.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/pinstripe.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/pinstripe.css?v=d5a326ec6c">
 <link rel="alternate" type="text/markdown" href="strict-cut.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -58,52 +58,52 @@
 </thead>
 <tbody>
 <tr>
-<td><code>checkExplicitMixedMissingReturn</code></td>
-<td>on</td>
-<td>on</td>
-<td>A function declared to return <code>mixed</code> that can fall off the end is a real bug, and rare in practice.</td>
+<td data-label="Parameter"><code>checkExplicitMixedMissingReturn</code></td>
+<td data-label="Raw and Laravel cuts">on</td>
+<td data-label="Strict cut">on</td>
+<td data-label="Why">A function declared to return <code>mixed</code> that can fall off the end is a real bug, and rare in practice.</td>
 </tr>
 <tr>
-<td><code>checkFunctionNameCase</code></td>
-<td>on</td>
-<td>on</td>
-<td>A wrongly cased function name works on Windows and macOS and breaks on Linux.</td>
+<td data-label="Parameter"><code>checkFunctionNameCase</code></td>
+<td data-label="Raw and Laravel cuts">on</td>
+<td data-label="Strict cut">on</td>
+<td data-label="Why">A wrongly cased function name works on Windows and macOS and breaks on Linux.</td>
 </tr>
 <tr>
-<td><code>checkInternalClassCaseSensitivity</code></td>
-<td>on</td>
-<td>on</td>
-<td>The same case bug for PHP's own classes.</td>
+<td data-label="Parameter"><code>checkInternalClassCaseSensitivity</code></td>
+<td data-label="Raw and Laravel cuts">on</td>
+<td data-label="Strict cut">on</td>
+<td data-label="Why">The same case bug for PHP's own classes.</td>
 </tr>
 <tr>
-<td><code>checkStrictPrintfPlaceholderTypes</code></td>
-<td>on</td>
-<td>on</td>
-<td><code>%d</code> fed a string is a real formatting bug, and rare.</td>
+<td data-label="Parameter"><code>checkStrictPrintfPlaceholderTypes</code></td>
+<td data-label="Raw and Laravel cuts">on</td>
+<td data-label="Strict cut">on</td>
+<td data-label="Why"><code>%d</code> fed a string is a real formatting bug, and rare.</td>
 </tr>
 <tr>
-<td><code>checkDynamicProperties</code></td>
-<td>off</td>
-<td>on</td>
-<td>Floods legacy code with undeclared properties.</td>
+<td data-label="Parameter"><code>checkDynamicProperties</code></td>
+<td data-label="Raw and Laravel cuts">off</td>
+<td data-label="Strict cut">on</td>
+<td data-label="Why">Floods legacy code with undeclared properties.</td>
 </tr>
 <tr>
-<td><code>reportMaybesInPropertyPhpDocTypes</code></td>
-<td>off</td>
-<td>on</td>
-<td>Reports &quot;maybe&quot; phpdoc mismatches that legacy docblocks trip constantly.</td>
+<td data-label="Parameter"><code>reportMaybesInPropertyPhpDocTypes</code></td>
+<td data-label="Raw and Laravel cuts">off</td>
+<td data-label="Strict cut">on</td>
+<td data-label="Why">Reports &quot;maybe&quot; phpdoc mismatches that legacy docblocks trip constantly.</td>
 </tr>
 <tr>
-<td><code>reportWrongPhpDocTypeInVarTag</code></td>
-<td>off</td>
-<td>on</td>
-<td>Old <code>@var</code> tags are often loose; fixing them is cleanup, not bug hunting.</td>
+<td data-label="Parameter"><code>reportWrongPhpDocTypeInVarTag</code></td>
+<td data-label="Raw and Laravel cuts">off</td>
+<td data-label="Strict cut">on</td>
+<td data-label="Why">Old <code>@var</code> tags are often loose; fixing them is cleanup, not bug hunting.</td>
 </tr>
 <tr>
-<td><code>reportNonIntStringArrayKey</code></td>
-<td>off</td>
-<td>on</td>
-<td>Bleeding-edge check that is noisy on loosely keyed arrays.</td>
+<td data-label="Parameter"><code>reportNonIntStringArrayKey</code></td>
+<td data-label="Raw and Laravel cuts">off</td>
+<td data-label="Strict cut">on</td>
+<td data-label="Why">Bleeding-edge check that is noisy on loosely keyed arrays.</td>
 </tr>
 </tbody>
 </table></div>

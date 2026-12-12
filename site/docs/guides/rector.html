@@ -8,10 +8,10 @@
 <meta name="description" content="Use the Pinstripe Rector set to modernize code within the current PHP version.">
 <meta name="docs-version" content="1.0.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/pinstripe.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/pinstripe.css?v=d5a326ec6c">
 <link rel="alternate" type="text/markdown" href="rector.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -80,20 +80,20 @@ return $levels(deadCode: 0)-&gt;withPaths([__DIR__ . '/src']);
 </thead>
 <tbody>
 <tr>
-<td><code>deadCode</code></td>
-<td>Rector's dead-code rules: unused foreach keys first, then useless casts, and on up.</td>
+<td data-label="Family"><code>deadCode</code></td>
+<td data-label="What it runs">Rector's dead-code rules: unused foreach keys first, then useless casts, and on up.</td>
 </tr>
 <tr>
-<td><code>typeCoverage</code></td>
-<td>Return, parameter and property types, from the rules that can only be right (a closure that returns nothing gets <code>: void</code>) upward.</td>
+<td data-label="Family"><code>typeCoverage</code></td>
+<td data-label="What it runs">Return, parameter and property types, from the rules that can only be right (a closure that returns nothing gets <code>: void</code>) upward.</td>
 </tr>
 <tr>
-<td><code>codeQuality</code></td>
-<td>Code-quality fixes, smallest first.</td>
+<td data-label="Family"><code>codeQuality</code></td>
+<td data-label="What it runs">Code-quality fixes, smallest first.</td>
 </tr>
 <tr>
-<td><code>php</code></td>
-<td>The PHP-version rules one at a time, still capped at the PHP floor in your <code>composer.json</code>.</td>
+<td data-label="Family"><code>php</code></td>
+<td data-label="What it runs">The PHP-version rules one at a time, still capped at the PHP floor in your <code>composer.json</code>.</td>
 </tr>
 </tbody>
 </table></div>

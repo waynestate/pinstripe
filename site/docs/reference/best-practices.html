@@ -8,10 +8,10 @@
 <meta name="description" content="The rules Pinstripe holds itself to, and the tests that prove them.">
 <meta name="docs-version" content="1.0.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/pinstripe.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/pinstripe.css?v=d5a326ec6c">
 <link rel="alternate" type="text/markdown" href="best-practices.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -60,154 +60,154 @@ Both run in CI on git.wayne.edu, so a preset that stops working fails the pipeli
 </thead>
 <tbody>
 <tr>
-<td><code>pint/per.json</code></td>
-<td>Pint</td>
-<td>Enforced</td>
-<td><code>PresetsTest::testPintPerPresetAcceptsTheCleanFixture</code>, <code>PresetsTest::testPintPerPresetRejectsTheMessyFixture</code></td>
+<td data-label="Preset"><code>pint/per.json</code></td>
+<td data-label="Tool">Pint</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>PresetsTest::<wbr>testPintPerPrese<wbr>tAcceptsTheClean<wbr>Fixture</code>, <code>PresetsTest::<wbr>testPintPerPrese<wbr>tRejectsTheMessy<wbr>Fixture</code></td>
 </tr>
 <tr>
-<td><code>Pint GitLab output</code></td>
-<td>Pint</td>
-<td>Enforced</td>
-<td><code>PresetsTest::testPintGitlabFormatReportsTheMessyFixtureAsCodeQualityJson</code>, <code>PresetsTest::testPintGitlabFormatIsAnEmptyArrayForTheCleanFixture</code></td>
+<td data-label="Preset"><code>Pint GitLab output</code></td>
+<td data-label="Tool">Pint</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>PresetsTest::<wbr>testPintGitlabFo<wbr>rmatReportsTheMe<wbr>ssyFixtureAsCode<wbr>QualityJson</code>, <code>PresetsTest::<wbr>testPintGitlabFo<wbr>rmatIsAnEmptyArr<wbr>ayForTheCleanFix<wbr>ture</code></td>
 </tr>
 <tr>
-<td><code>PHPStan GitLab output</code></td>
-<td>PHPStan</td>
-<td>Enforced</td>
-<td><code>PresetsTest::testPhpStanGitlabFormatReportsTheNullBugAsCodeQualityJson</code>, <code>PresetsTest::testPhpStanGitlabFormatIsAnEmptyArrayForTheCleanFixture</code></td>
+<td data-label="Preset"><code>PHPStan GitLab output</code></td>
+<td data-label="Tool">PHPStan</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>PresetsTest::<wbr>testPhpStanGitla<wbr>bFormatReportsTh<wbr>eNullBugAsCodeQu<wbr>alityJson</code>, <code>PresetsTest::<wbr>testPhpStanGitla<wbr>bFormatIsAnEmpty<wbr>ArrayForTheClean<wbr>Fixture</code></td>
 </tr>
 <tr>
-<td><code>ESLint GitLab output</code></td>
-<td>ESLint</td>
-<td>Enforced</td>
-<td><code>tests/js/gitlab-formatter.test.mjs</code> (<code>npm test</code>: the bad fixture gives findings, the clean one an empty report)</td>
+<td data-label="Preset"><code>ESLint GitLab output</code></td>
+<td data-label="Tool">ESLint</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>tests/<wbr>js/<wbr>gitlab-formatter.<wbr>test.<wbr>mjs</code> (<code>npm test</code>: the bad fixture gives findings, the clean one an empty report)</td>
 </tr>
 <tr>
-<td><code>pint/laravel.json</code></td>
-<td>Pint</td>
-<td>Enforced</td>
-<td><code>PresetsTest::testPintLaravelPresetAcceptsTheLaravelAppFixture</code>, <code>PresetsTest::testPintLaravelPresetRejectsTheMessyFixture</code></td>
+<td data-label="Preset"><code>pint/laravel.json</code></td>
+<td data-label="Tool">Pint</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>PresetsTest::<wbr>testPintLaravelP<wbr>resetAcceptsTheL<wbr>aravelAppFixture</code>, <code>PresetsTest::<wbr>testPintLaravelP<wbr>resetRejectsTheM<wbr>essyFixture</code></td>
 </tr>
 <tr>
-<td><code>pint/per-strict.json</code></td>
-<td>Pint</td>
-<td>Enforced</td>
-<td><code>PresetsTest::testPintPerStrictPresetAcceptsTheStrictTypesCleanFixture</code>, <code>PresetsTest::testPintPerStrictPresetRejectsTheStrictTypesMissingFixture</code></td>
+<td data-label="Preset"><code>pint/per-strict.json</code></td>
+<td data-label="Tool">Pint</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>PresetsTest::<wbr>testPintPerStric<wbr>tPresetAcceptsTh<wbr>eStrictTypesClea<wbr>nFixture</code>, <code>PresetsTest::<wbr>testPintPerStric<wbr>tPresetRejectsTh<wbr>eStrictTypesMiss<wbr>ingFixture</code></td>
 </tr>
 <tr>
-<td><code>pint/laravel-strict.json</code></td>
-<td>Pint</td>
-<td>Enforced</td>
-<td><code>PresetsTest::testPintLaravelStrictPresetAcceptsTheStrictTypesLaravelCleanFixture</code>, <code>PresetsTest::testPintLaravelStrictPresetRejectsTheStrictTypesMissingFixture</code></td>
+<td data-label="Preset"><code>pint/laravel-strict.json</code></td>
+<td data-label="Tool">Pint</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>PresetsTest::<wbr>testPintLaravelS<wbr>trictPresetAccep<wbr>tsTheStrictTypes<wbr>LaravelCleanFixt<wbr>ure</code>, <code>PresetsTest::<wbr>testPintLaravelS<wbr>trictPresetRejec<wbr>tsTheStrictTypes<wbr>MissingFixture</code></td>
 </tr>
 <tr>
-<td><code>phpstan/raw.neon</code></td>
-<td>PHPStan</td>
-<td>Enforced</td>
-<td><code>PresetsTest::testPhpStanRawConfigAcceptsTheCleanFixture</code>, <code>PresetsTest::testPhpStanRawConfigReportsTheNullBug</code></td>
+<td data-label="Preset"><code>phpstan/raw.neon</code></td>
+<td data-label="Tool">PHPStan</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>PresetsTest::<wbr>testPhpStanRawCo<wbr>nfigAcceptsTheCl<wbr>eanFixture</code>, <code>PresetsTest::<wbr>testPhpStanRawCo<wbr>nfigReportsTheNu<wbr>llBug</code></td>
 </tr>
 <tr>
-<td><code>phpstan/strict.neon</code></td>
-<td>PHPStan + strict-rules</td>
-<td>Enforced</td>
-<td><code>PresetsTest::testPhpStanStrictConfigAcceptsTheCleanFixture</code>, <code>PresetsTest::testPhpStanStrictConfigReportsTheLooseComparison</code></td>
+<td data-label="Preset"><code>phpstan/strict.neon</code></td>
+<td data-label="Tool">PHPStan + strict-rules</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>PresetsTest::<wbr>testPhpStanStric<wbr>tConfigAcceptsTh<wbr>eCleanFixture</code>, <code>PresetsTest::<wbr>testPhpStanStric<wbr>tConfigReportsTh<wbr>eLooseComparison</code></td>
 </tr>
 <tr>
-<td><code>phpstan/disallowed.neon</code> (banned calls)</td>
-<td>PHPStan + disallowed-calls</td>
-<td>Enforced</td>
-<td><code>PresetsTest::testPhpStanReportsEveryBannedCall</code>, <code>PresetsTest::testPhpStanAcceptsMethodsThatShareTheBannedNames</code>, <code>PresetsTest::testPhpStanRawConfigAcceptsABannedCallKeptWithAReason</code>, <code>PresetsTest::testLaravelPresetReportsTlsVerificationTurnedOff</code></td>
+<td data-label="Preset"><code>phpstan/disallowed.neon</code> (banned calls)</td>
+<td data-label="Tool">PHPStan + disallowed-calls</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>PresetsTest::<wbr>testPhpStanRepor<wbr>tsEveryBannedCal<wbr>l</code>, <code>PresetsTest::<wbr>testPhpStanAccep<wbr>tsMethodsThatSha<wbr>reTheBannedNames</code>, <code>PresetsTest::<wbr>testPhpStanRawCo<wbr>nfigAcceptsABann<wbr>edCallKeptWithAR<wbr>eason</code>, <code>PresetsTest::<wbr>testLaravelPrese<wbr>tReportsTlsVerif<wbr>icationTurnedOff</code></td>
 </tr>
 <tr>
-<td><code>phpstan/laravel.neon</code></td>
-<td>PHPStan + Larastan</td>
-<td>Enforced</td>
-<td><code>PresetsTest::testLaravelPresetLoadsLarastanThroughTheExtensionInstaller</code>, <code>PresetsTest::testPhpStanLaravelConfigAcceptsTheLaravelAppFixture</code>, <code>PresetsTest::testPhpStanLaravelConfigReportsTheUndefinedEloquentProperty</code></td>
+<td data-label="Preset"><code>phpstan/laravel.neon</code></td>
+<td data-label="Tool">PHPStan + Larastan</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>PresetsTest::<wbr>testLaravelPrese<wbr>tLoadsLarastanTh<wbr>roughTheExtensio<wbr>nInstaller</code>, <code>PresetsTest::<wbr>testPhpStanLarav<wbr>elConfigAcceptsT<wbr>heLaravelAppFixt<wbr>ure</code>, <code>PresetsTest::<wbr>testPhpStanLarav<wbr>elConfigReportsT<wbr>heUndefinedEloqu<wbr>entProperty</code></td>
 </tr>
 <tr>
-<td><code>Larastan env() rule</code></td>
-<td>PHPStan + Larastan</td>
-<td>Enforced</td>
-<td><code>PresetsTest::testLaravelPresetReportsAnEnvCallOutsideConfig</code>, <code>PresetsTest::testLaravelPresetAcceptsAConfigCallOutsideConfig</code></td>
+<td data-label="Preset"><code>Larastan env() rule</code></td>
+<td data-label="Tool">PHPStan + Larastan</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>PresetsTest::<wbr>testLaravelPrese<wbr>tReportsAnEnvCal<wbr>lOutsideConfig</code>, <code>PresetsTest::<wbr>testLaravelPrese<wbr>tAcceptsAConfigC<wbr>allOutsideConfig</code></td>
 </tr>
 <tr>
-<td><code>PHPStan ignore comments</code></td>
-<td>PHPStan</td>
-<td>Enforced</td>
-<td><code>PresetsTest::testPhpStanRawConfigReportsAnIgnoreWithoutAComment</code>, <code>PresetsTest::testPhpStanRawConfigReportsAnIgnoreThatMatchesNothing</code>, <code>PresetsTest::testPhpStanRawConfigAcceptsAnIgnoreWithAComment</code></td>
+<td data-label="Preset"><code>PHPStan ignore comments</code></td>
+<td data-label="Tool">PHPStan</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>PresetsTest::<wbr>testPhpStanRawCo<wbr>nfigReportsAnIgn<wbr>oreWithoutAComme<wbr>nt</code>, <code>PresetsTest::<wbr>testPhpStanRawCo<wbr>nfigReportsAnIgn<wbr>oreThatMatchesNo<wbr>thing</code>, <code>PresetsTest::<wbr>testPhpStanRawCo<wbr>nfigAcceptsAnIgn<wbr>oreWithAComment</code></td>
 </tr>
 <tr>
-<td><code>Laravel dd() and dump() methods banned</code></td>
-<td>PHPStan + Larastan</td>
-<td>Enforced</td>
-<td><code>PresetsTest::testLaravelPresetReportsDdAndDumpMethodsLeftIn</code>, <code>PresetsTest::testLaravelPresetAcceptsASchemaDump</code></td>
+<td data-label="Preset"><code>Laravel dd() and dump() methods banned</code></td>
+<td data-label="Tool">PHPStan + Larastan</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>PresetsTest::<wbr>testLaravelPrese<wbr>tReportsDdAndDum<wbr>pMethodsLeftIn</code>, <code>PresetsTest::<wbr>testLaravelPrese<wbr>tAcceptsASchemaD<wbr>ump</code></td>
 </tr>
 <tr>
-<td><code>TLS checks turned off banned</code></td>
-<td>PHPStan (+ Pinstripe's curl rule)</td>
-<td>Enforced</td>
-<td><code>PresetsTest::testPhpStanReportsTlsChecksTurnedOffInRawPhp</code>, <code>PresetsTest::testPhpStanAcceptsTlsChecksLeftOnInRawPhp</code>, <code>PresetsTest::testLaravelPresetReportsTheVerifyOptionSetToFalse</code>, <code>PresetsTest::testLaravelPresetAcceptsVerifyPointedAtACaBundle</code>, <code>PresetsTest::testPhpStanLaravelConfigReportsCurlVerifyOffInTheLaravelAppFixture</code></td>
+<td data-label="Preset"><code>TLS checks turned off banned</code></td>
+<td data-label="Tool">PHPStan (+ Pinstripe's curl rule)</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>PresetsTest::<wbr>testPhpStanRepor<wbr>tsTlsChecksTurne<wbr>dOffInRawPhp</code>, <code>PresetsTest::<wbr>testPhpStanAccep<wbr>tsTlsChecksLeftO<wbr>nInRawPhp</code>, <code>PresetsTest::<wbr>testLaravelPrese<wbr>tReportsTheVerif<wbr>yOptionSetToFals<wbr>e</code>, <code>PresetsTest::<wbr>testLaravelPrese<wbr>tAcceptsVerifyPo<wbr>intedAtACaBundle</code>, <code>PresetsTest::<wbr>testPhpStanLarav<wbr>elConfigReportsC<wbr>urlVerifyOffInTh<wbr>eLaravelAppFixtu<wbr>re</code></td>
 </tr>
 <tr>
-<td><code>SQL joined from strings banned</code></td>
-<td>PHPStan (<code>literal-string</code>) + disallowed-calls</td>
-<td>Enforced</td>
-<td><code>PresetsTest::testPhpStanReportsSqlJoinedFromStringsInRawPhp</code>, <code>PresetsTest::testPhpStanAcceptsLiteralSqlWithBoundValuesInRawPhp</code>, <code>PresetsTest::testPhpStanAcceptsSqlReadFromFilesThroughATypedWrapper</code>, <code>PresetsTest::testPhpStanReportsSqlJoinedThroughAWrapperAtTheCaller</code>, <code>PresetsTest::testLaravelPresetReportsSqlJoinedFromStrings</code>, <code>PresetsTest::testLaravelPresetAcceptsLiteralSqlWithBindings</code></td>
+<td data-label="Preset"><code>SQL joined from strings banned</code></td>
+<td data-label="Tool">PHPStan (<code>literal-string</code>) + disallowed-calls</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>PresetsTest::<wbr>testPhpStanRepor<wbr>tsSqlJoinedFromS<wbr>tringsInRawPhp</code>, <code>PresetsTest::<wbr>testPhpStanAccep<wbr>tsLiteralSqlWith<wbr>BoundValuesInRaw<wbr>Php</code>, <code>PresetsTest::<wbr>testPhpStanAccep<wbr>tsSqlReadFromFil<wbr>esThroughATypedW<wbr>rapper</code>, <code>PresetsTest::<wbr>testPhpStanRepor<wbr>tsSqlJoinedThrou<wbr>ghAWrapperAtTheC<wbr>aller</code>, <code>PresetsTest::<wbr>testLaravelPrese<wbr>tReportsSqlJoine<wbr>dFromStrings</code>, <code>PresetsTest::<wbr>testLaravelPrese<wbr>tAcceptsLiteralS<wbr>qlWithBindings</code></td>
 </tr>
 <tr>
-<td><code>Banned call tips link to the CREED rule</code></td>
-<td>PHPStan</td>
-<td>Enforced</td>
-<td><code>tests/BannedCallLinksTest.php</code> (<code>BannedCallLinksTest::testEveryBanCarriesAnIdentifierAndATip</code> makes sure no entry goes without)</td>
+<td data-label="Preset"><code>Banned call tips link to the CREED rule</code></td>
+<td data-label="Tool">PHPStan</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>tests/<wbr>BannedCallLinksTest.<wbr>php</code> (<code>BannedCallLinksTest::<wbr>testEveryBanCarr<wbr>iesAnIdentifierA<wbr>ndATip</code> makes sure no entry goes without)</td>
 </tr>
 <tr>
-<td><code>rector/base.php</code></td>
-<td>Rector</td>
-<td>Enforced</td>
-<td><code>PresetsTest::testRectorPresetAcceptsTheCleanFixture</code>, <code>PresetsTest::testRectorPresetReportsChangesOnTheOldFixture</code></td>
+<td data-label="Preset"><code>rector/base.php</code></td>
+<td data-label="Tool">Rector</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>PresetsTest::<wbr>testRectorPreset<wbr>AcceptsTheCleanF<wbr>ixture</code>, <code>PresetsTest::<wbr>testRectorPreset<wbr>ReportsChangesOn<wbr>TheOldFixture</code></td>
 </tr>
 <tr>
-<td><code>rector/strict-types.php</code></td>
-<td>Rector</td>
-<td>Enforced</td>
-<td><code>PresetsTest::testRectorStrictTypesPresetDeclaresOnlyTheSafeFile</code>, <code>PresetsTest::testRectorStrictTypesPresetLeavesTheCoercingFileAlone</code></td>
+<td data-label="Preset"><code>rector/strict-types.php</code></td>
+<td data-label="Tool">Rector</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>PresetsTest::<wbr>testRectorStrict<wbr>TypesPresetDecla<wbr>resOnlyTheSafeFi<wbr>le</code>, <code>PresetsTest::<wbr>testRectorStrict<wbr>TypesPresetLeave<wbr>sTheCoercingFile<wbr>Alone</code></td>
 </tr>
 <tr>
-<td><code>rector/levels.php</code></td>
-<td>Rector</td>
-<td>Enforced</td>
-<td><code>PresetsTest::testRectorLevelsPresetStartsWithTheFirstDeadCodeRuleOnly</code>, <code>PresetsTest::testRectorLevelsPresetRaisingTheLevelAddsTheNextRules</code>, <code>PresetsTest::testRectorLevelsPresetKeepsTheFamiliesApart</code>, <code>PresetsTest::testRectorLevelsPresetRefusesToRunWithNoFamilyNamed</code></td>
+<td data-label="Preset"><code>rector/levels.php</code></td>
+<td data-label="Tool">Rector</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>PresetsTest::<wbr>testRectorLevels<wbr>PresetStartsWith<wbr>TheFirstDeadCode<wbr>RuleOnly</code>, <code>PresetsTest::<wbr>testRectorLevels<wbr>PresetRaisingThe<wbr>LevelAddsTheNext<wbr>Rules</code>, <code>PresetsTest::<wbr>testRectorLevels<wbr>PresetKeepsTheFa<wbr>miliesApart</code>, <code>PresetsTest::<wbr>testRectorLevels<wbr>PresetRefusesToR<wbr>unWithNoFamilyNa<wbr>med</code></td>
 </tr>
 <tr>
-<td><code>eslint/javascript.js</code></td>
-<td>ESLint</td>
-<td>Enforced</td>
-<td><code>tests/js/presets.test.mjs</code> (<code>npm test</code>)</td>
+<td data-label="Preset"><code>eslint/javascript.js</code></td>
+<td data-label="Tool">ESLint</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>tests/<wbr>js/<wbr>presets.<wbr>test.<wbr>mjs</code> (<code>npm test</code>)</td>
 </tr>
 <tr>
-<td><code>eslint/typescript.js</code></td>
-<td>ESLint</td>
-<td>Enforced</td>
-<td><code>tests/js/presets.test.mjs</code> (<code>npm test</code>)</td>
+<td data-label="Preset"><code>eslint/typescript.js</code></td>
+<td data-label="Tool">ESLint</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>tests/<wbr>js/<wbr>presets.<wbr>test.<wbr>mjs</code> (<code>npm test</code>)</td>
 </tr>
 <tr>
-<td><code>prettier/index.json</code></td>
-<td>Prettier</td>
-<td>Enforced</td>
-<td><code>tests/js/prettier.test.mjs</code> (<code>npm test</code>)</td>
+<td data-label="Preset"><code>prettier/index.json</code></td>
+<td data-label="Tool">Prettier</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>tests/<wbr>js/<wbr>prettier.<wbr>test.<wbr>mjs</code> (<code>npm test</code>)</td>
 </tr>
 <tr>
-<td>README &quot;Tool floors&quot;</td>
-<td>composer.lock + package-lock.json</td>
-<td>Enforced</td>
-<td><code>ToolFloorsTest::testToolFloorsMatchTheLockFiles</code></td>
+<td data-label="Preset">README &quot;Tool floors&quot;</td>
+<td data-label="Tool">composer.lock + package-lock.json</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>ToolFloorsTest::<wbr>testToolFloorsMa<wbr>tchTheLockFiles</code></td>
 </tr>
 <tr>
-<td>This page</td>
-<td>PHPUnit</td>
-<td>Enforced</td>
-<td><code>BestPracticesTest::testEveryTestNamedHereExists</code>, <code>BestPracticesTest::testEveryFileNamedHereExists</code>, <code>BestPracticesTest::testEveryRowHasAKnownStatusAndAnEnforcedRowNamesItsTests</code>, <code>BestPracticesTest::testTheDocsPageCarriesTheSameTable</code>, <code>BestPracticesTest::testTheTallyCountsTheTable</code></td>
+<td data-label="Preset">This page</td>
+<td data-label="Tool">PHPUnit</td>
+<td data-label="Status">Enforced</td>
+<td data-label="Enforced by"><code>BestPracticesTest::<wbr>testEveryTestNam<wbr>edHereExists</code>, <code>BestPracticesTest::<wbr>testEveryFileNam<wbr>edHereExists</code>, <code>BestPracticesTest::<wbr>testEveryRowHasA<wbr>KnownStatusAndAn<wbr>EnforcedRowNames<wbr>ItsTests</code>, <code>BestPracticesTest::<wbr>testTheDocsPageC<wbr>arriesTheSameTab<wbr>le</code>, <code>BestPracticesTest::<wbr>testTheTallyCoun<wbr>tsTheTable</code></td>
 </tr>
 </tbody>
 </table></div>

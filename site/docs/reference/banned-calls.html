@@ -8,10 +8,10 @@
 <meta name="description" content="The calls every Pinstripe cut fails the build on, why, what to use instead, and their OWASP Top 10:2025 and ASVS 5.0 tags.">
 <meta name="docs-version" content="1.0.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/pinstripe.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/pinstripe.css?v=d5a326ec6c">
 <link rel="alternate" type="text/markdown" href="banned-calls.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -56,81 +56,81 @@
 </thead>
 <tbody>
 <tr>
-<td><code>eval()</code></td>
-<td>Runs a string as PHP, so one untrusted value is remote code execution.</td>
-<td>Write the code out, or pick a callable with <code>match</code>.</td>
-<td>A05 Injection</td>
-<td>V1.3.2</td>
+<td data-label="Call"><code>eval()</code></td>
+<td data-label="Why it is banned">Runs a string as PHP, so one untrusted value is remote code execution.</td>
+<td data-label="Use instead">Write the code out, or pick a callable with <code>match</code>.</td>
+<td data-label="OWASP Top 10:2025">A05 Injection</td>
+<td data-label="ASVS 5.0">V1.3.2</td>
 </tr>
 <tr>
-<td><code>extract()</code></td>
-<td>Turns array keys into variables, so request data can overwrite any variable in scope.</td>
-<td>Read the keys you need by name, or destructure the array.</td>
-<td>A05 Injection</td>
-<td>V15.3.3 (closest: mass assignment)</td>
+<td data-label="Call"><code>extract()</code></td>
+<td data-label="Why it is banned">Turns array keys into variables, so request data can overwrite any variable in scope.</td>
+<td data-label="Use instead">Read the keys you need by name, or destructure the array.</td>
+<td data-label="OWASP Top 10:2025">A05 Injection</td>
+<td data-label="ASVS 5.0">V15.3.3 (closest: mass assignment)</td>
 </tr>
 <tr>
-<td><code>var_dump()</code></td>
-<td>Debug output left in ships paths, config and secrets to the browser.</td>
-<td>A PSR-3 logger (<code>Log::debug()</code> in Laravel), or Xdebug.</td>
-<td>A02 Security Misconfiguration</td>
-<td>V13.4.2</td>
+<td data-label="Call"><code>var_dump()</code></td>
+<td data-label="Why it is banned">Debug output left in ships paths, config and secrets to the browser.</td>
+<td data-label="Use instead">A PSR-3 logger (<code>Log::debug()</code> in Laravel), or Xdebug.</td>
+<td data-label="OWASP Top 10:2025">A02 Security Misconfiguration</td>
+<td data-label="ASVS 5.0">V13.4.2</td>
 </tr>
 <tr>
-<td><code>dd()</code></td>
-<td>Dumps internals to the browser and halts the request in production.</td>
-<td>The same.</td>
-<td>A02 Security Misconfiguration</td>
-<td>V13.4.2</td>
+<td data-label="Call"><code>dd()</code></td>
+<td data-label="Why it is banned">Dumps internals to the browser and halts the request in production.</td>
+<td data-label="Use instead">The same.</td>
+<td data-label="OWASP Top 10:2025">A02 Security Misconfiguration</td>
+<td data-label="ASVS 5.0">V13.4.2</td>
 </tr>
 <tr>
-<td><code>dump()</code></td>
-<td>The same leak as <code>var_dump()</code>, Symfony and Laravel flavored.</td>
-<td>The same.</td>
-<td>A02 Security Misconfiguration</td>
-<td>V13.4.2</td>
+<td data-label="Call"><code>dump()</code></td>
+<td data-label="Why it is banned">The same leak as <code>var_dump()</code>, Symfony and Laravel flavored.</td>
+<td data-label="Use instead">The same.</td>
+<td data-label="OWASP Top 10:2025">A02 Security Misconfiguration</td>
+<td data-label="ASVS 5.0">V13.4.2</td>
 </tr>
 <tr>
-<td>Laravel's <code>-&gt;dd()</code> and <code>-&gt;dump()</code> methods</td>
-<td>The same leaks, called on a collection, query, request or HTTP response (<code>$users-&gt;dd()</code>, <code>-&gt;dumpRawSql()</code>, <code>Http::get($url)-&gt;dd()</code>).</td>
-<td>The same.</td>
-<td>A02 Security Misconfiguration</td>
-<td>V13.4.2</td>
+<td data-label="Call">Laravel's <code>-&gt;dd()</code> and <code>-&gt;dump()</code> methods</td>
+<td data-label="Why it is banned">The same leaks, called on a collection, query, request or HTTP response (<code>$users-&gt;dd()</code>, <code>-&gt;dumpRawSql()</code>, <code>Http::<wbr>get($url)-&gt;dd()</code>).</td>
+<td data-label="Use instead">The same.</td>
+<td data-label="OWASP Top 10:2025">A02 Security Misconfiguration</td>
+<td data-label="ASVS 5.0">V13.4.2</td>
 </tr>
 <tr>
-<td><code>withoutVerifying()</code></td>
-<td>Turns off TLS certificate checks in Laravel's HTTP client (<code>PendingRequest</code>), so anyone on the path can read or change the traffic.</td>
-<td>Keep verification on; for a private CA, pass its bundle through <code>withOptions</code> and the <code>verify</code> option.</td>
-<td>A02 Security Misconfiguration</td>
-<td>V12.3.2</td>
+<td data-label="Call"><code>withoutVerifying()</code></td>
+<td data-label="Why it is banned">Turns off TLS certificate checks in Laravel's HTTP client (<code>PendingRequest</code>), so anyone on the path can read or change the traffic.</td>
+<td data-label="Use instead">Keep verification on; for a private CA, pass its bundle through <code>withOptions</code> and the <code>verify</code> option.</td>
+<td data-label="OWASP Top 10:2025">A02 Security Misconfiguration</td>
+<td data-label="ASVS 5.0">V12.3.2</td>
 </tr>
 <tr>
-<td><code>'verify' =&gt; false</code></td>
-<td>The same hole through Guzzle's <code>verify</code> option: Laravel's <code>withOptions()</code>, <code>new Client([...])</code>, and the options of <code>request()</code>, <code>send()</code>, <code>get()</code>, <code>post()</code> and the other verbs.</td>
-<td>Set <code>verify</code> to the path of the CA bundle, or leave it out.</td>
-<td>A02 Security Misconfiguration</td>
-<td>V12.3.2</td>
+<td data-label="Call"><code>'verify' =&gt; false</code></td>
+<td data-label="Why it is banned">The same hole through Guzzle's <code>verify</code> option: Laravel's <code>withOptions()</code>, <code>new Client([...])</code>, and the options of <code>request()</code>, <code>send()</code>, <code>get()</code>, <code>post()</code> and the other verbs.</td>
+<td data-label="Use instead">Set <code>verify</code> to the path of the CA bundle, or leave it out.</td>
+<td data-label="OWASP Top 10:2025">A02 Security Misconfiguration</td>
+<td data-label="ASVS 5.0">V12.3.2</td>
 </tr>
 <tr>
-<td><code>curl_setopt()</code> and <code>curl_setopt_array()</code> with <code>CURLOPT_SSL_VERIFYPEER</code> false or <code>CURLOPT_SSL_VERIFYHOST</code> 0</td>
-<td>Turns off curl's certificate or host name check in raw PHP.</td>
-<td>Keep both on; for a private CA, point <code>CURLOPT_CAINFO</code> at its bundle.</td>
-<td>A02 Security Misconfiguration</td>
-<td>V12.3.2</td>
+<td data-label="Call"><code>curl_setopt()</code> and <code>curl_setopt_array()</code> with <code>CURLOPT_SSL_VERIFYPEER</code> false or <code>CURLOPT_SSL_VERIFYHOST</code> 0</td>
+<td data-label="Why it is banned">Turns off curl's certificate or host name check in raw PHP.</td>
+<td data-label="Use instead">Keep both on; for a private CA, point <code>CURLOPT_CAINFO</code> at its bundle.</td>
+<td data-label="OWASP Top 10:2025">A02 Security Misconfiguration</td>
+<td data-label="ASVS 5.0">V12.3.2</td>
 </tr>
 <tr>
-<td><code>stream_context_create()</code> with <code>ssl</code> <code>verify_peer</code> or <code>verify_peer_name</code> false, or <code>allow_self_signed</code> true</td>
-<td>Turns off the same checks for <code>file_get_contents()</code> and the other stream functions.</td>
-<td>Keep them on; for a private CA, set the <code>ssl</code> <code>cafile</code> option.</td>
-<td>A02 Security Misconfiguration</td>
-<td>V12.3.2</td>
+<td data-label="Call"><code>stream_context_create()</code> with <code>ssl</code> <code>verify_peer</code> or <code>verify_peer_name</code> false, or <code>allow_self_signed</code> true</td>
+<td data-label="Why it is banned">Turns off the same checks for <code>file_<wbr>get_<wbr>contents()</code> and the other stream functions.</td>
+<td data-label="Use instead">Keep them on; for a private CA, set the <code>ssl</code> <code>cafile</code> option.</td>
+<td data-label="OWASP Top 10:2025">A02 Security Misconfiguration</td>
+<td data-label="ASVS 5.0">V12.3.2</td>
 </tr>
 <tr>
-<td>SQL joined from strings: <code>PDO::query()</code>, <code>prepare()</code> and <code>exec()</code>, mysqli (<code>query()</code>, <code>prepare()</code>, <code>mysqli_query()</code> and the rest), <code>oci_parse()</code> and its old alias <code>ociparse()</code>, and Laravel's <code>DB::select()</code>, <code>insert()</code>, <code>update()</code>, <code>delete()</code>, <code>statement()</code>, <code>scalar()</code>, <code>cursor()</code> and <code>fromQuery()</code></td>
-<td>A variable joined into the SQL (<code>'... id = ' . $id</code>, <code>&quot;... {$id}&quot;</code>, <code>sprintf()</code>) lets one untrusted value rewrite the query.</td>
-<td>Keep the SQL a literal and bind every value (<code>?</code> or <code>:name</code> placeholders, <code>oci_bind_by_name()</code>).</td>
-<td>A05 Injection</td>
-<td>V1.2.4</td>
+<td data-label="Call">SQL joined from strings: <code>PDO::query()</code>, <code>prepare()</code> and <code>exec()</code>, mysqli (<code>query()</code>, <code>prepare()</code>, <code>mysqli_query()</code> and the rest), <code>oci_parse()</code> and its old alias <code>ociparse()</code>, and Laravel's <code>DB::select()</code>, <code>insert()</code>, <code>update()</code>, <code>delete()</code>, <code>statement()</code>, <code>scalar()</code>, <code>cursor()</code> and <code>fromQuery()</code></td>
+<td data-label="Why it is banned">A variable joined into the SQL (<code>'... id = ' . $id</code>, <code>&quot;... {$id}&quot;</code>, <code>sprintf()</code>) lets one untrusted value rewrite the query.</td>
+<td data-label="Use instead">Keep the SQL a literal and bind every value (<code>?</code> or <code>:name</code> placeholders, <code>oci_<wbr>bind_<wbr>by_<wbr>name()</code>).</td>
+<td data-label="OWASP Top 10:2025">A05 Injection</td>
+<td data-label="ASVS 5.0">V1.2.4</td>
 </tr>
 </tbody>
 </table></div>
