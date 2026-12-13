@@ -11,6 +11,9 @@ All notable changes to Pinstripe are documented here.
 
 ## Unreleased
 
+## 1.1.0 (2026-12-13)
+
+- Added: `pinstripe-phpstan`, one PHP command that runs on every OS, which runs PHPStan with every secret-looking environment variable removed. PHPStan 2.3.x compiles the whole process environment into its DI container cache file (`<tmpDir>/cache/nette.configurator/Container_<hash>.php`), and no config option, CLI flag or env var turns that off, so a developer who exported a git.wayne.edu token and ran `composer ci` had the token written in plain text under `/tmp/phpstan`. The wrapper drops every variable whose name contains TOKEN, SECRET, PASSWORD, PASSWD, CREDENTIAL, PRIVATE or AUTH, or ends in KEY or contains `_KEY`, and passes everything else through untouched, so the analysis sees the same environment minus the secrets. New `src/CleanEnv.php` and `tests/CleanEnvTest.php`; the end-to-end test exports a fake token, runs PHPStan through the wrapper and greps the cache for it.
 - Changed: Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.
 - Docs: the README carries the stack's parts table, generated from ADVISOR's parts list between `stack-parts` markers, so it matches every other README in the stack. `composer stack-parts` rewrites it (with ADVISOR cloned beside this repo), and the new `stack-parts` CI job installs ADVISOR 1.0.3 (pinned; the pin moves with each ADVISOR release) and fails when the table drifts.
 - Site: `assets/stack-env.js` knows PEREGRINE, so a pre-production page links PEREGRINE's pre-production site and a dev page links its local `site/` folder. Until now the falcon flew every preview straight to production.
