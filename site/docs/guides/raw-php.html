@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Raw PHP apps | Pinstripe docs</title>
 <meta name="description" content="Use the Pinstripe presets in a raw PHP app, including Pint and PHPStan findings in the merge request.">
-<meta name="docs-version" content="1.0.0">
+<meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
 <link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
 <link rel="stylesheet" href="../../docs/theme/pinstripe.css?v=d5a326ec6c">
@@ -29,7 +29,7 @@
       <a href="../../index.html#try">Try it on</a>
       <a href="../../docs/index.html" aria-current="page">Docs</a>
     </nav>
-    <span class="size-label"><span class="size-label__k">size</span> 1.0.0</span>
+    <span class="size-label"><span class="size-label__k">size</span> 1.1.0</span>
   </div>
 </header><div class="docs-layout docs-layout--toc">
   <details class="docs-menu">
@@ -49,7 +49,7 @@ composer require --dev waynestate/pinstripe:^1.0
 </code></pre>
 <p>Pinstripe loads its PHPStan rules through <code>phpstan/extension-installer</code>, and Composer will not ask when it cannot prompt.
 If Composer stops because a package your app already locks (often an older PHPStan) does not fit, run the same <code>composer require</code> again with <code>-W</code>, as Composer suggests, so it may update that package too.</p>
-<p><code>^1.0</code> gets you 1.0.0, the current release, with every <a href="../reference/banned-calls.html">banned call</a>. Packagist reads the GitHub mirror, which can trail a release by a while. If Composer says it cannot find a 0.4 version, point it at the canonical repository first (it asks for your git.wayne.edu sign-in), then run the <code>composer require</code> again:</p>
+<p><code>^1.0</code> gets you 1.1.0, the current release, with every <a href="../reference/banned-calls.html">banned call</a>. Packagist reads the GitHub mirror, which can trail a release by a while. If Composer says it cannot find a 0.4 version, point it at the canonical repository first (it asks for your git.wayne.edu sign-in), then run the <code>composer require</code> again:</p>
 <!-- docs-test: skip runs in the app, not in this repo -->
 <pre tabindex="0"><code class="language-bash">composer config repositories.pinstripe vcs https://git.wayne.edu/enterprise-apps/pinstripe.git
 </code></pre>
@@ -112,6 +112,16 @@ instead): the
         codequality: phpstan-codequality.json
 </code></pre>
 <p>Each finding carries its identifier (<code>pinstripe.banned.joinedSql</code>, <code>argument.type</code>) as the check name. Pinstripe tests both sides: the raw preset turns the null bug fixture into a non-empty report and the clean fixture into <code>[]</code>.</p>
+<h2 id="keep-secrets-out-of-the-phpstan-cache">Keep secrets out of the PHPStan <span class="docs-heading-tail"><span>cache</span><a class="docs-heading-link" aria-label="Link to this section" href="#keep-secrets-out-of-the-phpstan-cache">#</a></span></h2>
+<p>PHPStan 2.3.x compiles the whole process environment into its DI container cache file under its tmp dir, and no config option, CLI flag or env var turns that off. A developer who exported a git.wayne.edu token and ran <code>composer analyse</code> had the token written in plain text under <code>/tmp/phpstan</code>. Pinstripe ships <code>pinstripe-phpstan</code>, one PHP command that runs on every OS, which runs PHPStan with every secret-looking variable removed: any name containing TOKEN, SECRET, PASSWORD, PASSWD, CREDENTIAL, PRIVATE or AUTH, or ending in KEY or containing <code>_KEY</code>. Everything else passes through untouched, so the analysis sees the same environment, minus the secrets.</p>
+<p>Point the script at the wrapper, keeping any flags:</p>
+<pre tabindex="0"><code class="language-json">{
+    &quot;scripts&quot;: {
+        &quot;analyse&quot;: &quot;pinstripe-phpstan analyse&quot;
+    }
+}
+</code></pre>
+<p>Nothing breaks without the change; the wrapper only keeps secrets out of the cache. The <a href="../upgrading.html">Upgrading</a> page shows the same step for an app moving from 1.0.0.</p>
 <h2 id="related"><span class="docs-heading-tail"><span>Related</span><a class="docs-heading-link" aria-label="Link to this section" href="#related">#</a></span></h2>
 <ul>
 <li><a href="../index.html">Overview</a></li>
@@ -124,10 +134,10 @@ instead): the
     </main>
     <nav class="docs-pager" aria-label="Pages"><a class="docs-pager__link" href="../../docs/index.html"><span class="docs-pager__dir">Previous</span><span class="docs-pager__title">Overview</span></a><a class="docs-pager__link docs-pager__link--next" href="../../docs/guides/strict-types.html"><span class="docs-pager__dir">Next</span><span class="docs-pager__title">Require strict types</span></a></nav>
   </div>
-  <nav class="docs-toc" aria-label="On this page"><h2 class="docs-toc__title">On this page</h2><ul class="docs-toc__list"><li class="docs-toc__item"><a href="#add-the-dependency">Add the dependency</a></li><li class="docs-toc__item"><a href="#point-phpstan-at-the-raw-config">Point PHPStan at the raw config</a></li><li class="docs-toc__item"><a href="#add-composer-scripts">Add Composer scripts</a></li><li class="docs-toc__item"><a href="#show-pint-findings-in-the-merge-request">Show Pint findings in the merge request</a></li><li class="docs-toc__item"><a href="#show-phpstan-findings-in-the-merge-request">Show PHPStan findings in the merge request</a></li><li class="docs-toc__item"><a href="#related">Related</a></li></ul></nav>
+  <nav class="docs-toc" aria-label="On this page"><h2 class="docs-toc__title">On this page</h2><ul class="docs-toc__list"><li class="docs-toc__item"><a href="#add-the-dependency">Add the dependency</a></li><li class="docs-toc__item"><a href="#point-phpstan-at-the-raw-config">Point PHPStan at the raw config</a></li><li class="docs-toc__item"><a href="#add-composer-scripts">Add Composer scripts</a></li><li class="docs-toc__item"><a href="#show-pint-findings-in-the-merge-request">Show Pint findings in the merge request</a></li><li class="docs-toc__item"><a href="#show-phpstan-findings-in-the-merge-request">Show PHPStan findings in the merge request</a></li><li class="docs-toc__item"><a href="#keep-secrets-out-of-the-phpstan-cache">Keep secrets out of the PHPStan cache</a></li><li class="docs-toc__item"><a href="#related">Related</a></li></ul></nav>
 </div>
 <footer class="docs-footer">
-  <span>Documents Pinstripe <span data-docs-version>1.0.0</span></span>
+  <span>Documents Pinstripe <span data-docs-version>1.1.0</span></span>
   <span><a rel="noopener" href="https://github.com/waynestate/pinstripe">Source</a> <a href="raw-php.md">Markdown</a></span>
 </footer>
 </body>

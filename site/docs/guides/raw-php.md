@@ -21,7 +21,7 @@ composer require --dev waynestate/pinstripe:^1.0
 
 Pinstripe loads its PHPStan rules through `phpstan/extension-installer`, and Composer will not ask when it cannot prompt. If Composer stops because a package your app already locks (often an older PHPStan) does not fit, run the same `composer require` again with `-W`, as Composer suggests, so it may update that package too.
 
-`^1.0` gets you 1.0.0, the current release, with every [banned call](https://pinstripe.apps.wayne.edu/docs/reference/banned-calls.html). Packagist reads the GitHub mirror, which can trail a release by a while. If Composer says it cannot find a 0.4 version, point it at the canonical repository first (it asks for your git.wayne.edu sign-in), then run the `composer require` again:
+`^1.0` gets you 1.1.0, the current release, with every [banned call](https://pinstripe.apps.wayne.edu/docs/reference/banned-calls.html). Packagist reads the GitHub mirror, which can trail a release by a while. If Composer says it cannot find a 0.4 version, point it at the canonical repository first (it asks for your git.wayne.edu sign-in), then run the `composer require` again:
 
 ```bash
 composer config repositories.pinstripe vcs https://git.wayne.edu/enterprise-apps/pinstripe.git
@@ -101,6 +101,22 @@ artifacts:
 ```
 
 Each finding carries its identifier (`pinstripe.banned.joinedSql`, `argument.type`) as the check name. Pinstripe tests both sides: the raw preset turns the null bug fixture into a non-empty report and the clean fixture into `[]`.
+
+## Keep secrets out of the PHPStan cache [#](https://pinstripe.apps.wayne.edu/docs/guides/raw-php.html#keep-secrets-out-of-the-phpstan-cache)
+
+PHPStan 2.3.x compiles the whole process environment into its DI container cache file under its tmp dir, and no config option, CLI flag or env var turns that off. A developer who exported a git.wayne.edu token and ran `composer analyse` had the token written in plain text under `/tmp/phpstan`. Pinstripe ships `pinstripe-phpstan`, one PHP command that runs on every OS, which runs PHPStan with every secret-looking variable removed: any name containing TOKEN, SECRET, PASSWORD, PASSWD, CREDENTIAL, PRIVATE or AUTH, or ending in KEY or containing `_KEY`. Everything else passes through untouched, so the analysis sees the same environment, minus the secrets.
+
+Point the script at the wrapper, keeping any flags:
+
+```json
+{
+    "scripts": {
+        "analyse": "pinstripe-phpstan analyse"
+    }
+}
+```
+
+Nothing breaks without the change; the wrapper only keeps secrets out of the cache. The [Upgrading](https://pinstripe.apps.wayne.edu/docs/upgrading.html) page shows the same step for an app moving from 1.0.0.
 
 ## Related [#](https://pinstripe.apps.wayne.edu/docs/guides/raw-php.html#related)
 

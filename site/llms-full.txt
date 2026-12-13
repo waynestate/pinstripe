@@ -53,7 +53,7 @@ composer require --dev waynestate/pinstripe:^1.0
 Pinstripe loads its PHPStan rules through `phpstan/extension-installer`, and Composer will not ask when it cannot prompt.
 If Composer stops because a package your app already locks (often an older PHPStan) does not fit, run the same `composer require` again with `-W`, as Composer suggests, so it may update that package too.
 
-`^1.0` gets you 1.0.0, the current release, with every [banned call](#banned-calls) below. Packagist reads the GitHub
+`^1.0` gets you 1.1.0, the current release, with every [banned call](#banned-calls) below. Packagist reads the GitHub
 mirror, which can trail a release by a while. If Composer says it cannot find a 0.4 version, point it at the
 canonical repository first (it asks for your git.wayne.edu sign-in), then run the `composer require` again:
 
@@ -609,6 +609,25 @@ and never changes an exit code. It stays silent in CI (when `CI` is set) and whe
 A baseline is a tailor's chalk line, and this command is the tape measure: it fails the build the moment the line
 gets longer. The policy behind this section is recorded in [docs/adr/0001-phpstan-level-and-baseline-policy.md](https://github.com/waynestate/pinstripe/blob/HEAD/docs/adr/0001-phpstan-level-and-baseline-policy.md).
 
+### Keep secrets out of the PHPStan cache
+
+Pinstripe ships `pinstripe-phpstan`, one PHP command that runs on every OS, beside `pinstripe-baseline`. It runs
+PHPStan with every secret-looking environment variable removed. PHPStan 2.3.x compiles the whole process environment
+into its DI container cache file under its tmp dir, and no config option, CLI flag or env var turns that off, so a
+developer who exported a git.wayne.edu token and ran `composer analyse` had the token written in plain text under
+`/tmp/phpstan`.
+
+The wrapper drops every variable whose name contains TOKEN, SECRET, PASSWORD, PASSWD, CREDENTIAL, PRIVATE or AUTH,
+or ends in KEY or contains `_KEY`, and passes everything else through untouched. Point your `analyse` script at it,
+keeping any flags:
+
+```
+vendor/bin/pinstripe-phpstan analyse
+```
+
+Nothing breaks without the change; the wrapper only keeps secrets out of the cache. The [Upgrading guide](https://github.com/waynestate/pinstripe/blob/HEAD/docs/upgrading.md)
+shows the step for an app moving from 1.0.0.
+
 ### Tested with
 
 Maintainers: how to build, test and release this project, and where its data comes from, is in [MAINTAINING.md](https://github.com/waynestate/pinstripe/blob/HEAD/MAINTAINING.md).
@@ -718,7 +737,7 @@ Shared presets for **Pint**, **PHPStan** with Larastan, **Rector**, **ESLint** f
 
 **[WELD](https://weld.apps.wayne.edu/) already has it.** WELD starts with a copy of the Laravel presets. Install Pinstripe yourself to bring the same settings to an app you already have.
 
-Version 1.0.0 is cut and [just off the cutting table](https://pinstripe.apps.wayne.edu/#try). Walk-ins welcome.
+Version 1.1.0 is cut and [just off the cutting table](https://pinstripe.apps.wayne.edu/#try). Walk-ins welcome.
 
 Scroll, and the tailor gets to work
 
@@ -772,7 +791,7 @@ final class Greeter
 }
 ```
 
-Alterations No. 1.0.0
+Alterations No. 1.1.0
 
 1. Rector Promote the property into the constructor.
 2. Rector Add the return type, `: string`.
@@ -910,7 +929,7 @@ composer require --dev waynestate/pinstripe:^1.0
 
 Pinstripe loads its PHPStan rules through `phpstan/extension-installer`, and Composer will not ask when it cannot prompt.
 
-`^1.0` gets you 1.0.0, the current release. Composer cannot find it yet? Packagist reads the GitHub mirror, which can trail a release: the [Raw PHP guide](https://pinstripe.apps.wayne.edu/docs/guides/raw-php.html#add-the-dependency) has the one line that installs it from git.wayne.edu.
+`^1.0` gets you 1.1.0, the current release. Composer cannot find it yet? Packagist reads the GitHub mirror, which can trail a release: the [Raw PHP guide](https://pinstripe.apps.wayne.edu/docs/guides/raw-php.html#add-the-dependency) has the one line that installs it from git.wayne.edu.
 
 phpstan.neon
 
@@ -1143,7 +1162,7 @@ To see the presets work before you add them to an app, clone Pinstripe and run i
 
 The commands are the same on Windows, macOS and Linux. You need PHP 8.3 or newer, Composer, and Node 22.13 or newer.
 
-Just off the cutting table 1.0.0 is the first stable release: the same cut as 0.4.0, now sewn to last. No rule or config changed, so an app that fits 0.4.0 fits 1.0.0. The one new stitch is an update notice: `pinstripe-baseline` prints one line on stderr when a newer release is out, stays quiet in CI and when `WAYNE_NO_UPDATE_CHECK=1` is set, and never changes an exit code. The questions still open are written down with who can answer each, and none of them holds the release. [Upgrading](https://pinstripe.apps.wayne.edu/docs/upgrading.html) walks an app through each release.
+Just off the cutting table 1.1.0 ships `pinstripe-phpstan`, the wrapper that runs PHPStan with every secret-looking environment variable removed, so a token you exported never lands in PHPStan's cache in plain text. Nothing breaks without it: point your `analyse` script at the wrapper and the hem stays clean. [Upgrading](https://pinstripe.apps.wayne.edu/docs/upgrading.html) walks an app through each release.
 
 Fitting room any OS
 
@@ -1252,6 +1271,9 @@ All notable changes to Pinstripe are documented here.
 
 ### Unreleased [#](https://pinstripe.apps.wayne.edu/docs/changelog.html#unreleased)
 
+### 1.1.0 (2026-12-13) [#](https://pinstripe.apps.wayne.edu/docs/changelog.html#1-1-0-2026-12-13)
+
+- Added: `pinstripe-phpstan`, one PHP command that runs on every OS, which runs PHPStan with every secret-looking environment variable removed. PHPStan 2.3.x compiles the whole process environment into its DI container cache file (`<tmpDir>/cache/nette.configurator/Container_<hash>.php`), and no config option, CLI flag or env var turns that off, so a developer who exported a git.wayne.edu token and ran `composer ci` had the token written in plain text under `/tmp/phpstan`. The wrapper drops every variable whose name contains TOKEN, SECRET, PASSWORD, PASSWD, CREDENTIAL, PRIVATE or AUTH, or ends in KEY or contains `_KEY`, and passes everything else through untouched, so the analysis sees the same environment minus the secrets. New `src/CleanEnv.php` and `tests/CleanEnvTest.php`; the end-to-end test exports a fake token, runs PHPStan through the wrapper and greps the cache for it.
 - Changed: Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.
 - Docs: the README carries the stack's parts table, generated from ADVISOR's parts list between `stack-parts` markers, so it matches every other README in the stack. `composer stack-parts` rewrites it (with ADVISOR cloned beside this repo), and the new `stack-parts` CI job installs ADVISOR 1.0.3 (pinned; the pin moves with each ADVISOR release) and fails when the table drifts.
 - Site: `assets/stack-env.js` knows PEREGRINE, so a pre-production page links PEREGRINE's pre-production site and a dev page links its local `site/` folder. Until now the falcon flew every preview straight to production.
@@ -1657,7 +1679,7 @@ composer config allow-plugins.phpstan/extension-installer true
 composer require --dev waynestate/pinstripe:^1.0 larastan/larastan
 ```
 
-`^1.0` gets you 1.0.0, the current release. If Composer cannot find it yet (Packagist reads the GitHub mirror, which can trail a release), add the canonical repository first, as [Raw PHP apps](https://pinstripe.apps.wayne.edu/docs/guides/raw-php.html#add-the-dependency) shows.
+`^1.0` gets you 1.1.0, the current release. If Composer cannot find it yet (Packagist reads the GitHub mirror, which can trail a release), add the canonical repository first, as [Raw PHP apps](https://pinstripe.apps.wayne.edu/docs/guides/raw-php.html#add-the-dependency) shows.
 
 Note
 
@@ -1708,7 +1730,7 @@ composer require --dev waynestate/pinstripe:^1.0
 
 Pinstripe loads its PHPStan rules through `phpstan/extension-installer`, and Composer will not ask when it cannot prompt. If Composer stops because a package your app already locks (often an older PHPStan) does not fit, run the same `composer require` again with `-W`, as Composer suggests, so it may update that package too.
 
-`^1.0` gets you 1.0.0, the current release, with every [banned call](https://pinstripe.apps.wayne.edu/docs/reference/banned-calls.html). Packagist reads the GitHub mirror, which can trail a release by a while. If Composer says it cannot find a 0.4 version, point it at the canonical repository first (it asks for your git.wayne.edu sign-in), then run the `composer require` again:
+`^1.0` gets you 1.1.0, the current release, with every [banned call](https://pinstripe.apps.wayne.edu/docs/reference/banned-calls.html). Packagist reads the GitHub mirror, which can trail a release by a while. If Composer says it cannot find a 0.4 version, point it at the canonical repository first (it asks for your git.wayne.edu sign-in), then run the `composer require` again:
 
 ```bash
 composer config repositories.pinstripe vcs https://git.wayne.edu/enterprise-apps/pinstripe.git
@@ -1788,6 +1810,22 @@ artifacts:
 ```
 
 Each finding carries its identifier (`pinstripe.banned.joinedSql`, `argument.type`) as the check name. Pinstripe tests both sides: the raw preset turns the null bug fixture into a non-empty report and the clean fixture into `[]`.
+
+### Keep secrets out of the PHPStan cache [#](https://pinstripe.apps.wayne.edu/docs/guides/raw-php.html#keep-secrets-out-of-the-phpstan-cache)
+
+PHPStan 2.3.x compiles the whole process environment into its DI container cache file under its tmp dir, and no config option, CLI flag or env var turns that off. A developer who exported a git.wayne.edu token and ran `composer analyse` had the token written in plain text under `/tmp/phpstan`. Pinstripe ships `pinstripe-phpstan`, one PHP command that runs on every OS, which runs PHPStan with every secret-looking variable removed: any name containing TOKEN, SECRET, PASSWORD, PASSWD, CREDENTIAL, PRIVATE or AUTH, or ending in KEY or containing `_KEY`. Everything else passes through untouched, so the analysis sees the same environment, minus the secrets.
+
+Point the script at the wrapper, keeping any flags:
+
+```json
+{
+    "scripts": {
+        "analyse": "pinstripe-phpstan analyse"
+    }
+}
+```
+
+Nothing breaks without the change; the wrapper only keeps secrets out of the cache. The [Upgrading](https://pinstripe.apps.wayne.edu/docs/upgrading.html) page shows the same step for an app moving from 1.0.0.
 
 ### Related [#](https://pinstripe.apps.wayne.edu/docs/guides/raw-php.html#related)
 
@@ -2117,7 +2155,7 @@ composer analyse
 
 ### Status [#](https://pinstripe.apps.wayne.edu/docs/#status)
 
-The repository is at version 1.0.0: every cut bans SQL joined from strings, TLS checks turned off and leftover debug calls ([Banned calls](https://pinstripe.apps.wayne.edu/docs/reference/banned-calls.html)), and `^1.0` installs it. Packagist reads the GitHub mirror, which can trail a release; the [Raw PHP guide](https://pinstripe.apps.wayne.edu/docs/guides/raw-php.html#add-the-dependency) shows the one line that installs it from git.wayne.edu meanwhile. The npm package, `@waynestate/pinstripe`, follows each tag at the same version, staged by a tag-only workflow and approved by an owner; its ESLint and Prettier presets have not changed since 0.1.4. The canonical repository is on git.wayne.edu; GitHub is a read-only push mirror of it, and Packagist and npm read from it. The agent-ready site ships a plain-text twin for machines: [llms.txt](https://pinstripe.apps.wayne.edu/llms.txt).
+The repository is at version 1.1.0: every cut bans SQL joined from strings, TLS checks turned off and leftover debug calls ([Banned calls](https://pinstripe.apps.wayne.edu/docs/reference/banned-calls.html)), and `^1.0` installs it. Packagist reads the GitHub mirror, which can trail a release; the [Raw PHP guide](https://pinstripe.apps.wayne.edu/docs/guides/raw-php.html#add-the-dependency) shows the one line that installs it from git.wayne.edu meanwhile. The npm package, `@waynestate/pinstripe`, follows each tag at the same version, staged by a tag-only workflow and approved by an owner; its ESLint and Prettier presets have not changed since 0.1.4. The canonical repository is on git.wayne.edu; GitHub is a read-only push mirror of it, and Packagist and npm read from it. The agent-ready site ships a plain-text twin for machines: [llms.txt](https://pinstripe.apps.wayne.edu/llms.txt).
 
 ### Related [#](https://pinstripe.apps.wayne.edu/docs/#related)
 
@@ -2537,6 +2575,32 @@ This page walks through each released version of Pinstripe, what changed for con
 ### What a stricter preset means to you [#](https://pinstripe.apps.wayne.edu/docs/upgrading.html#what-a-stricter-preset-means-to-you)
 
 A stricter preset breaks consumers' builds. Pinstripe ships such a change in a minor version, not a major one, so you opt in by updating the package. When a version below marks a change as breaking, it is a stricter preset taking effect in your app the moment you update to it; hold the current version until you are ready.
+
+### 1.1.0 (2026-12-13) [#](https://pinstripe.apps.wayne.edu/docs/upgrading.html#1-1-0-2026-12-13)
+
+No breaking change: 1.1.0 adds a command and changes no rule or config, so every cut passes and fails exactly what it did in 1.0.0. Nothing breaks without the step below; the wrapper only keeps secrets out of the cache.
+
+**What changed for you:** Pinstripe ships `pinstripe-phpstan`, one PHP command that runs on every OS, which runs PHPStan with every secret-looking environment variable removed. PHPStan 2.3.x compiles the whole process environment into its DI container cache file under its tmp dir, and no config option, CLI flag or env var turns that off, so a developer who exported a git.wayne.edu token and ran `composer analyse` had the token written in plain text under `/tmp/phpstan`. The wrapper drops every variable whose name contains TOKEN, SECRET, PASSWORD, PASSWD, CREDENTIAL, PRIVATE or AUTH, or ends in KEY or contains `_KEY`; everything else is kept with its value unchanged, so the analysis sees the same environment minus the secrets.
+
+**Steps:** Your constraint is `^1.0`, which already allows 1.1.0: run `composer require --dev waynestate/pinstripe:^1.1` (or `composer update waynestate/pinstripe`). Then point your `analyse` script at the wrapper, keeping any flags you pass today:
+
+```json
+{
+    "scripts": {
+        "analyse": "pinstripe-phpstan analyse"
+    }
+}
+```
+
+**How to verify:** `composer show waynestate/pinstripe` reports 1.1.0, and `composer analyse` reports exactly what it did on 1.0.0. To prove a token stays out of the cache, export a fake one, run the analysis, and grep PHPStan's tmp dir (the `phpstan` folder under the system temp dir: `/tmp/phpstan` on Linux and macOS, `%TEMP%\phpstan` on Windows) for it:
+
+```bash
+export X_TOKEN=pinstripe-test-123
+composer analyse
+grep -R pinstripe-test-123 /tmp/phpstan
+```
+
+No match: the token never reached the cache.
 
 ### 1.0.0 (2026-12-10) [#](https://pinstripe.apps.wayne.edu/docs/upgrading.html#1-0-0-2026-12-10)
 

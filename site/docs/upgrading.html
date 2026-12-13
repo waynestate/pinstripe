@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Upgrading | Pinstripe docs</title>
 <meta name="description" content="How to upgrade Pinstripe, version by version.">
-<meta name="docs-version" content="1.0.0">
+<meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
 <link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
 <link rel="stylesheet" href="../docs/theme/pinstripe.css?v=d5a326ec6c">
@@ -29,7 +29,7 @@
       <a href="../index.html#try">Try it on</a>
       <a href="../docs/index.html" aria-current="page">Docs</a>
     </nav>
-    <span class="size-label"><span class="size-label__k">size</span> 1.0.0</span>
+    <span class="size-label"><span class="size-label__k">size</span> 1.1.0</span>
   </div>
 </header><div class="docs-layout docs-layout--toc">
   <details class="docs-menu">
@@ -43,6 +43,22 @@
 <p>This page walks through each released version of Pinstripe, what changed for consumers, and how to verify the upgrade.</p>
 <h2 id="what-a-stricter-preset-means-to-you">What a stricter preset means to <span class="docs-heading-tail"><span>you</span><a class="docs-heading-link" aria-label="Link to this section" href="#what-a-stricter-preset-means-to-you">#</a></span></h2>
 <p>A stricter preset breaks consumers' builds. Pinstripe ships such a change in a minor version, not a major one, so you opt in by updating the package. When a version below marks a change as breaking, it is a stricter preset taking effect in your app the moment you update to it; hold the current version until you are ready.</p>
+<h2 id="1-1-0-2026-12-13">1.1.0 <span class="docs-heading-tail"><span>(2026-12-13)</span><a class="docs-heading-link" aria-label="Link to this section" href="#1-1-0-2026-12-13">#</a></span></h2>
+<p>No breaking change: 1.1.0 adds a command and changes no rule or config, so every cut passes and fails exactly what it did in 1.0.0. Nothing breaks without the step below; the wrapper only keeps secrets out of the cache.</p>
+<p><strong>What changed for you:</strong> Pinstripe ships <code>pinstripe-phpstan</code>, one PHP command that runs on every OS, which runs PHPStan with every secret-looking environment variable removed. PHPStan 2.3.x compiles the whole process environment into its DI container cache file under its tmp dir, and no config option, CLI flag or env var turns that off, so a developer who exported a git.wayne.edu token and ran <code>composer analyse</code> had the token written in plain text under <code>/tmp/phpstan</code>. The wrapper drops every variable whose name contains TOKEN, SECRET, PASSWORD, PASSWD, CREDENTIAL, PRIVATE or AUTH, or ends in KEY or contains <code>_KEY</code>; everything else is kept with its value unchanged, so the analysis sees the same environment minus the secrets.</p>
+<p><strong>Steps:</strong> Your constraint is <code>^1.0</code>, which already allows 1.1.0: run <code>composer require --dev waynestate/pinstripe:^1.1</code> (or <code>composer update waynestate/pinstripe</code>). Then point your <code>analyse</code> script at the wrapper, keeping any flags you pass today:</p>
+<pre tabindex="0"><code class="language-json">{
+    &quot;scripts&quot;: {
+        &quot;analyse&quot;: &quot;pinstripe-phpstan analyse&quot;
+    }
+}
+</code></pre>
+<p><strong>How to verify:</strong> <code>composer show waynestate/pinstripe</code> reports 1.1.0, and <code>composer analyse</code> reports exactly what it did on 1.0.0. To prove a token stays out of the cache, export a fake one, run the analysis, and grep PHPStan's tmp dir (the <code>phpstan</code> folder under the system temp dir: <code>/tmp/phpstan</code> on Linux and macOS, <code>%TEMP%\phpstan</code> on Windows) for it:</p>
+<pre tabindex="0"><code class="language-bash">export X_TOKEN=pinstripe-test-123
+composer analyse
+grep -R pinstripe-test-123 /tmp/phpstan
+</code></pre>
+<p>No match: the token never reached the cache.</p>
 <h2 id="1-0-0-2026-12-10">1.0.0 <span class="docs-heading-tail"><span>(2026-12-10)</span><a class="docs-heading-link" aria-label="Link to this section" href="#1-0-0-2026-12-10">#</a></span></h2>
 <p>No action needed for apps already on 0.4.0: 1.0.0 changes no rule or config, and nothing in the <a href="changelog.html">changelog</a> section for it asks an app to do anything. The update notice <code>pinstripe-baseline</code> now prints is one line on stderr, silent in CI, and never changes an exit code, so even that needs no action. Your constraint is <code>^0.4</code>, which does not allow 1.0.0, so nothing moves until you run <code>composer require --dev waynestate/pinstripe:^1.0</code>; when you do, <code>composer analyse</code> reports exactly what it did on 0.4.0. The open questions the release carries are listed in <a rel="noopener" href="https://git.wayne.edu/enterprise-apps/pinstripe/-/blob/main/OPEN_QUESTIONS.md">Open questions</a>, and none gates 1.0.</p>
 <h2 id="0-4-0-2026-11-11">0.4.0 <span class="docs-heading-tail"><span>(2026-11-11)</span><a class="docs-heading-link" aria-label="Link to this section" href="#0-4-0-2026-11-11">#</a></span></h2>
@@ -108,10 +124,10 @@
     </main>
     <nav class="docs-pager" aria-label="Pages"><a class="docs-pager__link" href="../docs/deploying/releasing.html"><span class="docs-pager__dir">Previous</span><span class="docs-pager__title">Releasing</span></a><a class="docs-pager__link docs-pager__link--next" href="../docs/contributing.html"><span class="docs-pager__dir">Next</span><span class="docs-pager__title">Contributing</span></a></nav>
   </div>
-  <nav class="docs-toc" aria-label="On this page"><h2 class="docs-toc__title">On this page</h2><ul class="docs-toc__list"><li class="docs-toc__item"><a href="#what-a-stricter-preset-means-to-you">What a stricter preset means to you</a></li><li class="docs-toc__item"><a href="#1-0-0-2026-12-10">1.0.0 (2026-12-10)</a></li><li class="docs-toc__item"><a href="#0-4-0-2026-11-11">0.4.0 (2026-11-11)</a></li><li class="docs-toc__item"><a href="#0-3-2-2026-11-10">0.3.2 (2026-11-10)</a></li><li class="docs-toc__item"><a href="#0-3-1-2026-11-09">0.3.1 (2026-11-09)</a></li><li class="docs-toc__item"><a href="#0-3-0-2026-11-09">0.3.0 (2026-11-09)</a></li><li class="docs-toc__item"><a href="#0-2-0-2026-11-08">0.2.0 (2026-11-08)</a></li><li class="docs-toc__item"><a href="#0-1-5-2026-11-09">0.1.5 (2026-11-09)</a></li><li class="docs-toc__item"><a href="#0-1-4-2026-11-06">0.1.4 (2026-11-06)</a></li><li class="docs-toc__item"><a href="#0-1-3-2026-11-03">0.1.3 (2026-11-03)</a></li><li class="docs-toc__item"><a href="#0-1-2-2026-11-03">0.1.2 (2026-11-03)</a></li><li class="docs-toc__item"><a href="#0-1-1-2026-10-29">0.1.1 (2026-10-29)</a></li><li class="docs-toc__item"><a href="#0-1-0-2026-10-29">0.1.0 (2026-10-29)</a></li><li class="docs-toc__item"><a href="#related">Related</a></li></ul></nav>
+  <nav class="docs-toc" aria-label="On this page"><h2 class="docs-toc__title">On this page</h2><ul class="docs-toc__list"><li class="docs-toc__item"><a href="#what-a-stricter-preset-means-to-you">What a stricter preset means to you</a></li><li class="docs-toc__item"><a href="#1-1-0-2026-12-13">1.1.0 (2026-12-13)</a></li><li class="docs-toc__item"><a href="#1-0-0-2026-12-10">1.0.0 (2026-12-10)</a></li><li class="docs-toc__item"><a href="#0-4-0-2026-11-11">0.4.0 (2026-11-11)</a></li><li class="docs-toc__item"><a href="#0-3-2-2026-11-10">0.3.2 (2026-11-10)</a></li><li class="docs-toc__item"><a href="#0-3-1-2026-11-09">0.3.1 (2026-11-09)</a></li><li class="docs-toc__item"><a href="#0-3-0-2026-11-09">0.3.0 (2026-11-09)</a></li><li class="docs-toc__item"><a href="#0-2-0-2026-11-08">0.2.0 (2026-11-08)</a></li><li class="docs-toc__item"><a href="#0-1-5-2026-11-09">0.1.5 (2026-11-09)</a></li><li class="docs-toc__item"><a href="#0-1-4-2026-11-06">0.1.4 (2026-11-06)</a></li><li class="docs-toc__item"><a href="#0-1-3-2026-11-03">0.1.3 (2026-11-03)</a></li><li class="docs-toc__item"><a href="#0-1-2-2026-11-03">0.1.2 (2026-11-03)</a></li><li class="docs-toc__item"><a href="#0-1-1-2026-10-29">0.1.1 (2026-10-29)</a></li><li class="docs-toc__item"><a href="#0-1-0-2026-10-29">0.1.0 (2026-10-29)</a></li><li class="docs-toc__item"><a href="#related">Related</a></li></ul></nav>
 </div>
 <footer class="docs-footer">
-  <span>Documents Pinstripe <span data-docs-version>1.0.0</span></span>
+  <span>Documents Pinstripe <span data-docs-version>1.1.0</span></span>
   <span><a rel="noopener" href="https://github.com/waynestate/pinstripe">Source</a> <a href="upgrading.md">Markdown</a></span>
 </footer>
 </body>
