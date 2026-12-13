@@ -1,0 +1,85 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/**
+ * pinstripe-phpstan: run PHPStan with secrets removed from its environment.
+ *
+ * Usage: pinstripe-phpstan analyse [phpstan args]
+ *
+ * Why: PHPStan 2.3.7 compiles the whole process environment into its DI
+ * container cache (Container_*.php under tmpDir), and no config option,
+ * CLI flag or env var turns that off. A developer who exported
+ * PARITY_GITLAB_TOKEN and then ran composer ci had the token written in
+ * plain text to /tmp/phpstan/.... This wrapper strips anything whose name
+ * looks like a secret (see CleanEnv) and passes the rest through untouched,
+ * so every stack app gets the fix once, through Pinstripe's config. One PHP
+ * command, every OS.
+ */
+
+// Load the autoloader the way pinstripe-baseline does: Pinstripe's own
+// vendor/autoload.php when running from the repository, the app's
+// vendor/autoload.php when installed as a dependency. An old package there
+// prints deprecations on a new PHP, and they would land in front of
+// PHPStan's report, so they are muted while it loads.
+$pinstripeErrorLevel = error_reporting(error_reporting() & ~E_DEPRECATED & ~E_USER_DEPRECATED);
+$autoloadLoaded = false;
+foreach ([__DIR__ . '/../vendor/autoload.php', __DIR__ . '/../../../autoload.php'] as $autoload) {
+    if (is_file($autoload)) {
+        require $autoload;
+        $autoloadLoaded = true;
+
+        break;
+    }
+}
+error_reporting($pinstripeErrorLevel);
+
+use WayneState\Pinstripe\CleanEnv;
+
+if (!$autoloadLoaded) {
+    fwrite(STDERR, "pinstripe-phpstan: no Composer autoloader found next to this package\n");
+    exit(2);
+}
+
+// Find PHPStan's entry file: first the copy installed as a dependency at
+// vendor/waynestate/pinstripe/bin, then Pinstripe's own checkout.
+$entry = null;
+foreach ([
+    __DIR__ . '/../../../phpstan/phpstan/phpstan',
+    __DIR__ . '/../vendor/phpstan/phpstan/phpstan',
+] as $candidate) {
+    if (is_file($candidate)) {
+        $entry = $candidate;
+        break;
+    }
+}
+
+if ($entry === null) {
+    fwrite(STDERR, "pinstripe-phpstan: PHPStan not found; install phpstan/phpstan next to this package\n");
+    exit(2);
+}
+
+$process = proc_open(
+    array_merge([PHP_BINARY, $entry], array_slice($argv, 1)),
+    [
+        0 => STDIN,
+        1 => STDOUT,
+        2 => STDERR,
+    ],
+    $pipes,
+    null,
+    CleanEnv::filter(getenv())
+);
+
+if (!is_resource($process)) {
+    fwrite(STDERR, "pinstripe-phpstan: could not start PHPStan\n");
+    exit(2);
+}
+
+$exit = proc_close($process);
+if ($exit < 0) {
+    $exit = 255;
+}
+
+exit($exit);
