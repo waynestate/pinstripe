@@ -622,7 +622,7 @@ or ends in KEY or contains `_KEY`, and passes everything else through untouched.
 keeping any flags:
 
 ```
-vendor/bin/pinstripe-phpstan analyse
+pinstripe-phpstan analyse
 ```
 
 Nothing breaks without the change; the wrapper only keeps secrets out of the cache. The [Upgrading guide](https://github.com/waynestate/pinstripe/blob/HEAD/docs/upgrading.md)
