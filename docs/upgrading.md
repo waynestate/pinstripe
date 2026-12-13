@@ -11,6 +11,32 @@ This page walks through each released version of Pinstripe, what changed for con
 
 A stricter preset breaks consumers' builds. Pinstripe ships such a change in a minor version, not a major one, so you opt in by updating the package. When a version below marks a change as breaking, it is a stricter preset taking effect in your app the moment you update to it; hold the current version until you are ready.
 
+## 1.1.0 (2026-12-13)
+
+No breaking change: 1.1.0 adds a command and changes no rule or config, so every cut passes and fails exactly what it did in 1.0.0. Nothing breaks without the step below; the wrapper only keeps secrets out of the cache.
+
+**What changed for you:** Pinstripe ships `pinstripe-phpstan`, one PHP command that runs on every OS, which runs PHPStan with every secret-looking environment variable removed. PHPStan 2.3.x compiles the whole process environment into its DI container cache file under its tmp dir, and no config option, CLI flag or env var turns that off, so a developer who exported a git.wayne.edu token and ran `composer analyse` had the token written in plain text under `/tmp/phpstan`. The wrapper drops every variable whose name contains TOKEN, SECRET, PASSWORD, PASSWD, CREDENTIAL, PRIVATE or AUTH, or ends in KEY or contains `_KEY`; everything else is kept with its value unchanged, so the analysis sees the same environment minus the secrets.
+
+**Steps:** Your constraint is `^1.0`, which already allows 1.1.0: run `composer require --dev waynestate/pinstripe:^1.1` (or `composer update waynestate/pinstripe`). Then point your `analyse` script at the wrapper, keeping any flags you pass today:
+
+```json
+{
+    "scripts": {
+        "analyse": "pinstripe-phpstan analyse"
+    }
+}
+```
+
+**How to verify:** `composer show waynestate/pinstripe` reports 1.1.0, and `composer analyse` reports exactly what it did on 1.0.0. To prove a token stays out of the cache, export a fake one, run the analysis, and grep PHPStan's tmp dir (the `phpstan` folder under the system temp dir: `/tmp/phpstan` on Linux and macOS, `%TEMP%\phpstan` on Windows) for it:
+
+```bash
+export X_TOKEN=pinstripe-test-123
+composer analyse
+grep -R pinstripe-test-123 /tmp/phpstan
+```
+
+No match: the token never reached the cache.
+
 ## 1.0.0 (2026-12-10)
 
 No action needed for apps already on 0.4.0: 1.0.0 changes no rule or config, and nothing in the [changelog](changelog.md) section for it asks an app to do anything. The update notice `pinstripe-baseline` now prints is one line on stderr, silent in CI, and never changes an exit code, so even that needs no action. Your constraint is `^0.4`, which does not allow 1.0.0, so nothing moves until you run `composer require --dev waynestate/pinstripe:^1.0`; when you do, `composer analyse` reports exactly what it did on 0.4.0. The open questions the release carries are listed in [Open questions](https://git.wayne.edu/enterprise-apps/pinstripe/-/blob/main/OPEN_QUESTIONS.md), and none gates 1.0.
