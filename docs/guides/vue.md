@@ -11,7 +11,7 @@ This guide shows how to point a Vue app at Pinstripe's ESLint and Prettier prese
 
 Add Pinstripe as a dev dependency:
 
-```
+```sh
 npm install --save-dev @waynestate/pinstripe eslint prettier
 ```
 

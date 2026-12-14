@@ -4,6 +4,8 @@ All notable changes to Pinstripe are documented here.
 
 ## Unreleased
 
+- Docs: code blocks on the docs pages are syntax highlighted at build time by Squire's docs builder (phiki/phiki in require-dev, TextMate grammars), with no JavaScript, in WayneUI's colors at 4.5:1 or better in light and dark; untagged blocks and other languages stay plain. The 9 code blocks that were plainly shell commands, PowerShell, JSON or Markdown but carried no language are now tagged, so they color too; sample output and command synopses stay untagged.
+
 ## 1.1.0 (2026-12-13)
 
 - Added: `pinstripe-phpstan`, one PHP command that runs on every OS, which runs PHPStan with every secret-looking environment variable removed. PHPStan 2.3.x compiles the whole process environment into its DI container cache file (`<tmpDir>/cache/nette.configurator/Container_<hash>.php`), and no config option, CLI flag or env var turns that off, so a developer who exported a git.wayne.edu token and ran `composer ci` had the token written in plain text under `/tmp/phpstan`. The wrapper drops every variable whose name contains TOKEN, SECRET, PASSWORD, PASSWD, CREDENTIAL, PRIVATE or AUTH, or ends in KEY or contains `_KEY`, and passes everything else through untouched, so the analysis sees the same environment minus the secrets. New `src/CleanEnv.php` and `tests/CleanEnvTest.php`; the end-to-end test exports a fake token, runs PHPStan through the wrapper and greps the cache for it.
