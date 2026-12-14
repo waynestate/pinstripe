@@ -1039,9 +1039,18 @@ final class PresetsTest extends TestCase
 
     public function testRectorPresetReportsChangesOnTheOldFixture(): void
     {
+        // A non-zero exit alone proves nothing: Rector exits non-zero when it
+        // cannot run at all. Assert the dry-run report itself: the preset
+        // proposes a diff for the fixture's Greeter, and the run did not die
+        // on a missing vendor/composer/installed.json.
         [$exit, $output] = $this->runRectorDryRun('rector-old');
 
         $this->assertNotSame(0, $exit, $output);
+        $this->assertStringNotContainsString('installed package json not found', $output);
+        $this->assertStringContainsString('file with changes', $output);
+        $this->assertStringContainsString('src/Greeter.php', $output);
+        $this->assertStringContainsString('begin diff', $output);
+        $this->assertStringContainsString('end diff', $output);
     }
 
     public function testRectorPresetAcceptsTheCleanFixture(): void
@@ -1194,18 +1203,76 @@ final class PresetsTest extends TestCase
      * working directory so Rector reads the PHP floor from the fixture's own
      * composer.json, exactly as it would from an app's.
      *
+     * The base preset is composer-based, so Rector resolves the fixture's
+     * installed packages from vendor/composer/installed.json. A real app has
+     * that file after composer install; the fixture does not, because its
+     * vendor directory is gitignored. Give it an empty one for the run and
+     * take it away again afterwards.
+     *
      * @return array{0: int, 1: string}
      */
     private function runRectorDryRun(string $fixture): array
     {
-        return $this->runInDir([
-            PHP_BINARY,
-            $this->root() . '/vendor/bin/rector',
-            'process',
-            '--dry-run',
-            '-c',
-            'rector.php',
-        ], $this->root() . '/tests/fixtures/' . $fixture);
+        $fixtureDir = $this->root() . '/tests/fixtures/' . $fixture;
+        $vendorDir = $fixtureDir . '/vendor';
+        $composerDir = $vendorDir . '/composer';
+        $installedFile = $composerDir . '/installed.json';
+
+        $createdVendor = false;
+        $createdComposer = false;
+        $createdInstalled = false;
+
+        if (!is_file($installedFile)) {
+            $createdInstalled = true;
+
+            if (!is_dir($vendorDir)) {
+                $createdVendor = true;
+                $this->assertTrue(mkdir($vendorDir, 0777, true));
+            }
+
+            if (!is_dir($composerDir)) {
+                $createdComposer = true;
+                $this->assertTrue(mkdir($composerDir, 0777, true));
+            }
+
+            $this->assertNotFalse(file_put_contents(
+                $installedFile,
+                '{"packages":[],"dev":true,"dev-package-names":[]}'
+            ));
+        }
+
+        try {
+            return $this->runInDir([
+                PHP_BINARY,
+                $this->root() . '/vendor/bin/rector',
+                'process',
+                '--dry-run',
+                '-c',
+                'rector.php',
+            ], $fixtureDir);
+        } finally {
+            if ($createdInstalled && is_file($installedFile)) {
+                unlink($installedFile);
+            }
+
+            if ($createdComposer && is_dir($composerDir) && self::isEmptyDirectory($composerDir)) {
+                rmdir($composerDir);
+            }
+
+            if ($createdVendor && is_dir($vendorDir) && self::isEmptyDirectory($vendorDir)) {
+                rmdir($vendorDir);
+            }
+        }
+    }
+
+    /**
+     * True when a directory holds nothing but its own "." and ".." entries.
+     */
+    private static function isEmptyDirectory(string $dir): bool
+    {
+        $entries = scandir($dir);
+
+        return $entries !== false && count($entries) === 2;
     }
 
     public function testLaravelPresetLoadsLarastanThroughTheExtensionInstaller(): void
