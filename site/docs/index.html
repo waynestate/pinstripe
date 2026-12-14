@@ -8,7 +8,7 @@
 <meta name="description" content="Pinstripe in one page: what it is, who it is for, and where to go next.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../assets/docs.css?v=7f0555a35d">
 <link rel="stylesheet" href="../docs/theme/pinstripe.css?v=d5a326ec6c">
 <link rel="alternate" type="text/markdown" href="index.md">
 <script src="../assets/docs.js?v=2ea441f80f" defer></script>
@@ -53,11 +53,11 @@ PHP version.</p></aside>
 <h2 id="install-and-run">Install and <span class="docs-heading-tail"><span>run</span><a class="docs-heading-link" aria-label="Link to this section" href="#install-and-run">#</a></span></h2>
 <p>In your app, add Pinstripe as a dev dependency, then run the checks:</p>
 <!-- docs-test: skip runs in the app, not in this repo -->
-<pre tabindex="0"><code class="language-bash">composer config allow-plugins.phpstan/extension-installer true
-composer require --dev waynestate/pinstripe:^1.0
-composer lint
-composer fix
-composer analyse
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">composer</span> config allow-plugins.phpstan/extension-installer <span class="hl-constant">true</span>
+<span class="hl-function">composer</span> require <span class="hl-attribute">--dev</span> waynestate/pinstripe:^1.0
+<span class="hl-function">composer</span> lint
+<span class="hl-function">composer</span> fix
+<span class="hl-function">composer</span> analyse
 </code></pre>
 <p><code>composer lint</code> fails on style. <code>composer fix</code> fixes it. <code>composer analyse</code> runs PHPStan at level 8, with deprecation checks too.</p>
 <h2 id="pick-your-path">Pick your <span class="docs-heading-tail"><span>path</span><a class="docs-heading-link" aria-label="Link to this section" href="#pick-your-path">#</a></span></h2>

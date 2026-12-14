@@ -8,7 +8,7 @@
 <meta name="description" content="Use the Pinstripe ESLint and Prettier presets for Vue.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
 <link rel="stylesheet" href="../../docs/theme/pinstripe.css?v=d5a326ec6c">
 <link rel="alternate" type="text/markdown" href="vue.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
@@ -43,35 +43,35 @@
 <p>This guide shows how to point a Vue app at Pinstripe's ESLint and Prettier presets.</p>
 <h2 id="install"><span class="docs-heading-tail"><span>Install</span><a class="docs-heading-link" aria-label="Link to this section" href="#install">#</a></span></h2>
 <p>Add Pinstripe as a dev dependency:</p>
-<pre tabindex="0"><code>npm install --save-dev @waynestate/pinstripe eslint prettier
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">npm</span> install <span class="hl-attribute">--save-dev</span> @waynestate/pinstripe eslint prettier
 </code></pre>
 <h2 id="configure-eslint">Configure <span class="docs-heading-tail"><span>ESLint</span><a class="docs-heading-link" aria-label="Link to this section" href="#configure-eslint">#</a></span></h2>
 <p>Create <code>eslint.config.js</code> and spread the preset. For TypeScript:</p>
-<pre tabindex="0"><code class="language-js">import pinstripe from '@waynestate/pinstripe/eslint/typescript'
+<pre tabindex="0"><code class="language-js"><span class="hl-keyword">import</span> <span class="hl-variable">pinstripe</span> <span class="hl-keyword">from</span> <span class="hl-string">'@waynestate/pinstripe/eslint/typescript'</span>
 
-export default [...pinstripe]
+<span class="hl-keyword">export default</span> [...<span class="hl-variable">pinstripe</span>]
 </code></pre>
 <p>For plain JavaScript, import <code>@waynestate/pinstripe/eslint/javascript</code> instead.</p>
 <h3 id="typed-linting">Typed <span class="docs-heading-tail"><span>linting</span><a class="docs-heading-link" aria-label="Link to this section" href="#typed-linting">#</a></span></h3>
 <p>The TypeScript preset lints with types (typescript-eslint's <code>recommendedTypeChecked</code>, through <code>projectService</code>), so it catches what the syntax alone cannot. A promise nobody awaits is the classic: the save button looks done, and the error vanishes into the night.</p>
-<pre tabindex="0"><code class="language-ts">async function save(): Promise&lt;void&gt; {}
+<pre tabindex="0"><code class="language-ts"><span class="hl-keyword">async function</span> <span class="hl-function">save</span>(): <span class="hl-type">Promise</span>&lt;<span class="hl-type">void</span>&gt; {}
 
-save() // @typescript-eslint/no-floating-promises: await it, return it, or mark it with void
+<span class="hl-function">save</span>() <span class="hl-comment">// @typescript-eslint/no-floating-promises: await it, return it, or mark it with void</span>
 </code></pre>
 <p>That fails lint in a <code>.ts</code> file and in a <code>.vue</code> file's <code>&lt;script setup lang=&quot;ts&quot;&gt;</code> alike. The preset reads the app's <code>tsconfig.json</code>, so that file must include the <code>.ts</code> and <code>.vue</code> files you lint. Typed linting is slower than syntax linting, so run it in CI rather than on every save.</p>
 <p>Proven on fixtures: <code>tests/js/typed</code> holds a clean <code>.ts</code> file that must pass, and a floating promise in <code>floating.ts</code> and in <code>FloatingSave.vue</code> that must each fail with <code>@typescript-eslint/no-floating-promises</code> as an error (<code>npm test</code>).</p>
 <h2 id="configure-prettier">Configure <span class="docs-heading-tail"><span>Prettier</span><a class="docs-heading-link" aria-label="Link to this section" href="#configure-prettier">#</a></span></h2>
 <p>Point Prettier at the preset in <code>package.json</code>:</p>
 <pre tabindex="0"><code class="language-json">{
-    &quot;prettier&quot;: &quot;@waynestate/pinstripe/prettier&quot;
+    <span class="hl-property">&quot;prettier&quot;</span>: <span class="hl-string">&quot;@waynestate/pinstripe/prettier&quot;</span>
 }
 </code></pre>
 <h2 id="add-scripts">Add <span class="docs-heading-tail"><span>scripts</span><a class="docs-heading-link" aria-label="Link to this section" href="#add-scripts">#</a></span></h2>
 <p>Add scripts that run on every OS:</p>
 <pre tabindex="0"><code class="language-json">{
-    &quot;scripts&quot;: {
-        &quot;lint&quot;: &quot;eslint .&quot;,
-        &quot;format&quot;: &quot;prettier --write .&quot;
+    <span class="hl-property">&quot;scripts&quot;</span>: {
+        <span class="hl-property">&quot;lint&quot;</span>: <span class="hl-string">&quot;eslint .&quot;</span>,
+        <span class="hl-property">&quot;format&quot;</span>: <span class="hl-string">&quot;prettier --write .&quot;</span>
     }
 }
 </code></pre>

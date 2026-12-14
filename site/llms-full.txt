@@ -1271,6 +1271,8 @@ All notable changes to Pinstripe are documented here.
 
 ### Unreleased [#](https://pinstripe.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Docs: code blocks on the docs pages are syntax highlighted at build time by Squire's docs builder (phiki/phiki in require-dev, TextMate grammars), with no JavaScript, in WayneUI's colors at 4.5:1 or better in light and dark; untagged blocks and other languages stay plain. The 9 code blocks that were plainly shell commands, PowerShell, JSON or Markdown but carried no language are now tagged, so they color too; sample output and command synopses stay untagged.
+
 ### 1.1.0 (2026-12-13) [#](https://pinstripe.apps.wayne.edu/docs/changelog.html#1-1-0-2026-12-13)
 
 - Added: `pinstripe-phpstan`, one PHP command that runs on every OS, which runs PHPStan with every secret-looking environment variable removed. PHPStan 2.3.x compiles the whole process environment into its DI container cache file (`<tmpDir>/cache/nette.configurator/Container_<hash>.php`), and no config option, CLI flag or env var turns that off, so a developer who exported a git.wayne.edu token and ran `composer ci` had the token written in plain text under `/tmp/phpstan`. The wrapper drops every variable whose name contains TOKEN, SECRET, PASSWORD, PASSWD, CREDENTIAL, PRIVATE or AUTH, or ends in KEY or contains `_KEY`, and passes everything else through untouched, so the analysis sees the same environment minus the secrets. New `src/CleanEnv.php` and `tests/CleanEnvTest.php`; the end-to-end test exports a fake token, runs PHPStan through the wrapper and greps the cache for it.
@@ -1479,7 +1481,7 @@ This page explains how to build, test and change Pinstripe, and the rules every 
 
 With only Docker:
 
-```
+```sh
 docker run --rm -v "${PWD}:/app" -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh -c "composer install --no-interaction && composer ci"
 ```
 
@@ -1607,7 +1609,7 @@ Every command checks the flag before it reads the baseline. Without it, `pinstri
 
 ### Count the baseline [#](https://pinstripe.apps.wayne.edu/docs/guides/baselines.html#count-the-baseline)
 
-```
+```sh
 vendor/bin/pinstripe-baseline count phpstan-baseline.neon
 ```
 
@@ -1615,7 +1617,7 @@ prints how many errors the baseline ignores: the sum of each entry's `count`, 1 
 
 ### Check against a limit [#](https://pinstripe.apps.wayne.edu/docs/guides/baselines.html#check-against-a-limit)
 
-```
+```sh
 vendor/bin/pinstripe-baseline check --max=42 phpstan-baseline.neon
 ```
 
@@ -1625,13 +1627,13 @@ exits 1 with `baseline grew: N errors, the most allowed is M` when the count is 
 
 To compare with the target branch instead of a fixed number, pass a git ref:
 
-```
+```sh
 vendor/bin/pinstripe-baseline check --against=origin/main phpstan-baseline.neon
 ```
 
 In GitLab CI the merge request's base SHA is already in the environment:
 
-```
+```sh
 vendor/bin/pinstripe-baseline check --against=$CI_MERGE_REQUEST_DIFF_BASE_SHA phpstan-baseline.neon
 ```
 
@@ -1674,7 +1676,7 @@ This guide shows how to point a Laravel app at Pinstripe's shared presets for Pi
 
 Add Pinstripe and Larastan as dev dependencies:
 
-```
+```sh
 composer config allow-plugins.phpstan/extension-installer true
 composer require --dev waynestate/pinstripe:^1.0 larastan/larastan
 ```
@@ -1847,7 +1849,7 @@ This guide shows how to use the Pinstripe Rector preset to modernize code for th
 
 Add Rector as a dev dependency:
 
-```
+```sh
 composer require --dev rector/rector
 ```
 
@@ -1869,7 +1871,7 @@ The preset reads the PHP floor from your app's own `composer.json`, so it cannot
 
 The preset turns on Rector's composer-based Laravel sets with `withComposerBased(laravel: true)`. Add `driftingly/rector-laravel` as a dev dependency and the preset applies the Laravel upgrade rules that match your app's installed `laravel/framework` version:
 
-```
+```sh
 composer require --dev driftingly/rector-laravel
 ```
 
@@ -2044,7 +2046,7 @@ This guide shows how to point a Vue app at Pinstripe's ESLint and Prettier prese
 
 Add Pinstripe as a dev dependency:
 
-```
+```sh
 npm install --save-dev @waynestate/pinstripe eslint prettier
 ```
 

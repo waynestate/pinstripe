@@ -14,7 +14,7 @@ This guide shows how to use the Pinstripe Rector preset to modernize code for th
 
 Add Rector as a dev dependency:
 
-```
+```sh
 composer require --dev rector/rector
 ```
 
@@ -36,7 +36,7 @@ The preset reads the PHP floor from your app's own `composer.json`, so it cannot
 
 The preset turns on Rector's composer-based Laravel sets with `withComposerBased(laravel: true)`. Add `driftingly/rector-laravel` as a dev dependency and the preset applies the Laravel upgrade rules that match your app's installed `laravel/framework` version:
 
-```
+```sh
 composer require --dev driftingly/rector-laravel
 ```
 

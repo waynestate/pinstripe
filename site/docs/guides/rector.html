@@ -8,7 +8,7 @@
 <meta name="description" content="Use the Pinstripe Rector set to modernize code within the current PHP version.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
 <link rel="stylesheet" href="../../docs/theme/pinstripe.css?v=d5a326ec6c">
 <link rel="alternate" type="text/markdown" href="rector.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
@@ -43,20 +43,20 @@
 <p>This guide shows how to use the Pinstripe Rector preset to modernize code for the PHP version your app already supports.</p>
 <h2 id="install"><span class="docs-heading-tail"><span>Install</span><a class="docs-heading-link" aria-label="Link to this section" href="#install">#</a></span></h2>
 <p>Add Rector as a dev dependency:</p>
-<pre tabindex="0"><code>composer require --dev rector/rector
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> require <span class="hl-attribute">--dev</span> rector/rector
 </code></pre>
 <h2 id="configure"><span class="docs-heading-tail"><span>Configure</span><a class="docs-heading-link" aria-label="Link to this section" href="#configure">#</a></span></h2>
 <p>Create <code>rector.php</code> and use the Pinstripe preset, adding only your own paths:</p>
-<pre tabindex="0"><code class="language-php">&lt;?php
+<pre tabindex="0"><code class="language-php">&lt;?<span class="hl-constant">php</span>
 
-$base = require __DIR__ . '/vendor/waynestate/pinstripe/rector/base.php';
+<span class="hl-variable">$base</span> = <span class="hl-keyword">require</span> <span class="hl-constant">__DIR__</span> . <span class="hl-string">'/vendor/waynestate/pinstripe/rector/base.php'</span>;
 
-return $base-&gt;withPaths([__DIR__ . '/src']);
+<span class="hl-keyword">return</span> <span class="hl-variable">$base</span>-&gt;<span class="hl-function">withPaths</span>([<span class="hl-constant">__DIR__</span> . <span class="hl-string">'/src'</span>]);
 </code></pre>
 <p>The preset reads the PHP floor from your app's own <code>composer.json</code>, so it cannot drift out of step with the version the app actually runs on.</p>
 <h2 id="laravel-upgrade-rules">Laravel upgrade <span class="docs-heading-tail"><span>rules</span><a class="docs-heading-link" aria-label="Link to this section" href="#laravel-upgrade-rules">#</a></span></h2>
 <p>The preset turns on Rector's composer-based Laravel sets with <code>withComposerBased(laravel: true)</code>. Add <code>driftingly/rector-laravel</code> as a dev dependency and the preset applies the Laravel upgrade rules that match your app's installed <code>laravel/framework</code> version:</p>
-<pre tabindex="0"><code>composer require --dev driftingly/rector-laravel
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> require <span class="hl-attribute">--dev</span> driftingly/rector-laravel
 </code></pre>
 <p>Without the package the call is a no-op, so an app that does not want Laravel rules sees no change.</p>
 <h2 id="run"><span class="docs-heading-tail"><span>Run</span><a class="docs-heading-link" aria-label="Link to this section" href="#run">#</a></span></h2>
@@ -65,11 +65,11 @@ return $base-&gt;withPaths([__DIR__ . '/src']);
 <p>A second, opt-in preset, <code>rector/strict-types.php</code>, adds <code>declare(strict_types=1)</code> only to the files where it cannot change what the code does. Keep it in its own config so its diff is only declarations. <a href="strict-types.html">Require strict types</a> walks through it.</p>
 <h2 id="one-level-at-a-time-on-a-big-old-app">One level at a time, on a big old <span class="docs-heading-tail"><span>app</span><a class="docs-heading-link" aria-label="Link to this section" href="#one-level-at-a-time-on-a-big-old-app">#</a></span></h2>
 <p>On an app that has never met Rector, the base preset's four whole sets make one diff nobody can review. The opt-in preset <code>rector/levels.php</code> returns a function instead: name a rule family and how far up it goes, and Rector applies only that family's first rules, safest first.</p>
-<pre tabindex="0"><code class="language-php">&lt;?php
+<pre tabindex="0"><code class="language-php">&lt;?<span class="hl-constant">php</span>
 
-$levels = require __DIR__ . '/vendor/waynestate/pinstripe/rector/levels.php';
+<span class="hl-variable">$levels</span> = <span class="hl-keyword">require</span> <span class="hl-constant">__DIR__</span> . <span class="hl-string">'/vendor/waynestate/pinstripe/rector/levels.php'</span>;
 
-return $levels(deadCode: 0)-&gt;withPaths([__DIR__ . '/src']);
+<span class="hl-keyword">return</span> <span class="hl-variable">$levels</span>(<span class="hl-constant">deadCode</span>: <span class="hl-constant">0</span>)-&gt;<span class="hl-function">withPaths</span>([<span class="hl-constant">__DIR__</span> . <span class="hl-string">'/src'</span>]);
 </code></pre>
 <div class="docs-table" role="region" aria-label="Table" tabindex="0"><table>
 <thead>

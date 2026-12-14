@@ -8,7 +8,7 @@
 <meta name="description" content="The calls every Pinstripe cut fails the build on, why, what to use instead, and their OWASP Top 10:2025 and ASVS 5.0 tags.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
 <link rel="stylesheet" href="../../docs/theme/pinstripe.css?v=d5a326ec6c">
 <link rel="alternate" type="text/markdown" href="banned-calls.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
@@ -139,74 +139,74 @@
 <code>pinstripe.banned.dd</code>, <code>pinstripe.banned.dump</code>, <code>pinstripe.banned.withoutVerifying</code>, <code>pinstripe.banned.verifyFalse</code>, <code>pinstripe.banned.curlVerifyOff</code>, <code>pinstripe.banned.streamVerifyOff</code> and <code>pinstripe.banned.joinedSql</code>.</p>
 <h2 id="sql-joined-from-strings">SQL joined from <span class="docs-heading-tail"><span>strings</span><a class="docs-heading-link" aria-label="Link to this section" href="#sql-joined-from-strings">#</a></span></h2>
 <p>The SQL ban stands on PHPStan's own <code>literal-string</code> type, so there is no taint rule to trust: PHPStan already knows which strings are literals. These pass:</p>
-<pre tabindex="0"><code class="language-php">$pdo-&gt;prepare('SELECT * FROM users WHERE id = ?')-&gt;execute([$id]);
-$pdo-&gt;query('SELECT COUNT(*) FROM ' . self::TABLE);                  // a class constant is a literal
-$sql = 'SELECT * FROM users WHERE 1 = 1';
-if ($activeOnly) {
-    $sql .= ' AND active = 1';                                        // literal onto literal
+<pre tabindex="0"><code class="language-php"><span class="hl-variable">$pdo</span>-&gt;<span class="hl-function">prepare</span>(<span class="hl-string">'</span><span class="hl-keyword">SELECT</span> *<span class="hl-string"> </span><span class="hl-keyword">FROM</span><span class="hl-string"> users </span><span class="hl-keyword">WHERE</span><span class="hl-string"> id </span>=<span class="hl-string"> ?'</span>)-&gt;<span class="hl-function">execute</span>([<span class="hl-variable">$id</span>]);
+<span class="hl-variable">$pdo</span>-&gt;<span class="hl-function">query</span>(<span class="hl-string">'</span><span class="hl-keyword">SELECT</span> <span class="hl-function">COUNT</span><span class="hl-string">(</span>*<span class="hl-string">) </span><span class="hl-keyword">FROM</span> <span class="hl-string">'</span> . <span class="hl-keyword">self</span>::<span class="hl-constant">TABLE</span>);                  <span class="hl-comment">// a class constant is a literal</span>
+<span class="hl-variable">$sql</span> = <span class="hl-string">'</span><span class="hl-keyword">SELECT</span> *<span class="hl-string"> </span><span class="hl-keyword">FROM</span><span class="hl-string"> users </span><span class="hl-keyword">WHERE</span> <span class="hl-constant">1</span> =<span class="hl-string"> </span><span class="hl-constant">1</span><span class="hl-string">'</span>;
+<span class="hl-keyword">if</span> (<span class="hl-variable">$activeOnly</span>) {
+    <span class="hl-variable">$sql</span> .= <span class="hl-string">' </span><span class="hl-keyword">AND</span><span class="hl-string"> active </span>=<span class="hl-string"> </span><span class="hl-constant">1</span><span class="hl-string">'</span>;                                        <span class="hl-comment">// literal onto literal</span>
 }
-$marks = implode(', ', array_fill(0, count($ids), '?'));             // placeholders from literals
-$pdo-&gt;prepare('SELECT * FROM users WHERE id IN (' . $marks . ')')-&gt;execute($ids);
-DB::select('select * from users where id = ?', [$id]);
+<span class="hl-variable">$marks</span> = <span class="hl-function">implode</span>(<span class="hl-string">', '</span>, <span class="hl-function">array_fill</span>(<span class="hl-constant">0</span>, <span class="hl-function">count</span>(<span class="hl-variable">$ids</span>), <span class="hl-string">'?'</span>));             <span class="hl-comment">// placeholders from literals</span>
+<span class="hl-variable">$pdo</span>-&gt;<span class="hl-function">prepare</span>(<span class="hl-string">'</span><span class="hl-keyword">SELECT</span> *<span class="hl-string"> </span><span class="hl-keyword">FROM</span><span class="hl-string"> users </span><span class="hl-keyword">WHERE</span><span class="hl-string"> id </span><span class="hl-keyword">IN</span><span class="hl-string"> ('</span> . <span class="hl-variable">$marks</span> . <span class="hl-string">')'</span>)-&gt;<span class="hl-function">execute</span>(<span class="hl-variable">$ids</span>);
+<span class="hl-type">DB</span>::<span class="hl-function">select</span>(<span class="hl-string">'select * from users where id = ?'</span>, [<span class="hl-variable">$id</span>]);
 </code></pre>
 <p>Anything with a variable in it fails, an <code>int</code> included (bind it):</p>
-<pre tabindex="0"><code class="language-php">$pdo-&gt;query('SELECT * FROM users WHERE id = ' . $id);                 // pinstripe.banned.joinedSql
-DB::select(&quot;select * from users where id = {$id}&quot;);                 // pinstripe.banned.joinedSql
+<pre tabindex="0"><code class="language-php"><span class="hl-variable">$pdo</span>-&gt;<span class="hl-function">query</span>(<span class="hl-string">'</span><span class="hl-keyword">SELECT</span> *<span class="hl-string"> </span><span class="hl-keyword">FROM</span><span class="hl-string"> users </span><span class="hl-keyword">WHERE</span><span class="hl-string"> id </span>=<span class="hl-string"> '</span> . <span class="hl-variable">$id</span>);                 <span class="hl-comment">// pinstripe.banned.joinedSql</span>
+<span class="hl-type">DB</span>::<span class="hl-function">select</span>(<span class="hl-string">&quot;select * from users where id = </span><span class="hl-variable">{$id}</span><span class="hl-string">&quot;</span>);                 <span class="hl-comment">// pinstripe.banned.joinedSql</span>
 </code></pre>
 <p><code>ociparse()</code> is also reported as deprecated (<code>function.deprecated</code>) on every PHP version Pinstripe supports, whatever the SQL looks like, and the fix is <code>oci_parse()</code>.</p>
 <p>Laravel already types <code>DB::raw()</code>, <code>DB::unprepared()</code> and the query builder's <code>whereRaw()</code>, <code>selectRaw()</code>, <code>orderByRaw()</code> and other raw methods as <code>literal-string</code>, so PHPStan reports a joined string there by itself, as <code>argument.type</code>; Pinstripe covers the connection calls Laravel leaves as plain <code>string</code>. The query builder's own <code>insert()</code>, <code>update()</code>, <code>delete()</code> and <code>select()</code> take arrays and column names, not SQL, and are not touched.</p>
 <p>SQL that is safe but not a literal (read from a <code>.sql</code> file, or returned by a helper) can say so, or the call can keep a reasoned ignore.</p>
 <h3 id="sql-kept-in-sql-files">SQL kept in .sql <span class="docs-heading-tail"><span>files</span><a class="docs-heading-link" aria-label="Link to this section" href="#sql-kept-in-sql-files">#</a></span></h3>
 <p>Many apps keep their queries in <code>.sql</code> files and bind every value. That is safe, but PHPStan cannot tell that a file's contents are static, so the ban reports every call that runs one. It is the report older Wayne State apps meet most often. One typed reader clears all of them, with the one reasoned ignore in one place:</p>
-<pre tabindex="0"><code class="language-php">/**
- * @param literal-string $name
- *
- * @return literal-string
- */
-function sqlFile(string $name): string
+<pre tabindex="0"><code class="language-php"><span class="hl-comment">/**</span>
+<span class="hl-comment"> * @param literal-string $name</span>
+<span class="hl-comment"> *</span>
+<span class="hl-comment"> * @return literal-string</span>
+<span class="hl-comment"> */</span>
+<span class="hl-keyword">function</span> <span class="hl-function">sqlFile</span>(<span class="hl-keyword">string</span> <span class="hl-variable">$name</span>): <span class="hl-keyword">string</span>
 {
-    $sql = file_get_contents(__DIR__ . '/sql/' . $name . '.sql');
-    if ($sql === false) {
-        throw new RuntimeException('No such query: ' . $name);
+    <span class="hl-variable">$sql</span> = <span class="hl-function">file_get_contents</span>(<span class="hl-constant">__DIR__</span> . <span class="hl-string">'/sql/'</span> . <span class="hl-variable">$name</span> . <span class="hl-string">'.sql'</span>);
+    <span class="hl-keyword">if</span> (<span class="hl-variable">$sql</span> === <span class="hl-constant">false</span>) {
+        <span class="hl-keyword">throw new</span> <span class="hl-type">RuntimeException</span>(<span class="hl-string">'No such query: '</span> . <span class="hl-variable">$name</span>);
     }
 
-    // @phpstan-ignore return.type (the SQL is read from the app's own sql/ folder, and every value is bound)
-    return $sql;
+    <span class="hl-comment">// @phpstan-ignore return.type (the SQL is read from the app's own sql/ folder, and every value is bound)</span>
+    <span class="hl-keyword">return</span> <span class="hl-variable">$sql</span>;
 }
 
-$statement = oci_parse($oracle, sqlFile('people'));
-oci_bind_by_name($statement, ':id', $id);
+<span class="hl-variable">$statement</span> = <span class="hl-function">oci_parse</span>(<span class="hl-variable">$oracle</span>, <span class="hl-function">sqlFile</span>(<span class="hl-string">'people'</span>));
+<span class="hl-function">oci_bind_by_name</span>(<span class="hl-variable">$statement</span>, <span class="hl-string">':id'</span>, <span class="hl-variable">$id</span>);
 </code></pre>
 <p>The name is <code>literal-string</code> too, so a request value can never pick the file. A helper that only ever returns literals needs no ignore at all: type it <code>@return literal-string</code> and PHPStan checks that it is true.</p>
 <h3 id="type-a-wrapper-never-baseline-it">Type a wrapper, never baseline <span class="docs-heading-tail"><span>it</span><a class="docs-heading-link" aria-label="Link to this section" href="#type-a-wrapper-never-baseline-it">#</a></span></h3>
 <p>A wrapper that takes the whole SQL as a plain <code>string</code> is reported once, inside the wrapper, and never at its callers:</p>
-<pre tabindex="0"><code class="language-php">function query($db, string $sql)
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">function</span> <span class="hl-function">query</span>(<span class="hl-variable">$db</span>, <span class="hl-keyword">string</span> <span class="hl-variable">$sql</span>)
 {
-    return oci_parse($db, $sql); // pinstripe.banned.joinedSql, here and only here
+    <span class="hl-keyword">return</span> <span class="hl-function">oci_parse</span>(<span class="hl-variable">$db</span>, <span class="hl-variable">$sql</span>); <span class="hl-comment">// pinstripe.banned.joinedSql, here and only here</span>
 }
 </code></pre>
 <p>Baseline that one line and every caller, today's and every one written after it, goes unchecked for good. Type the parameter instead:</p>
-<pre tabindex="0"><code class="language-php">/**
- * @param resource $db
- * @param literal-string $sql
- */
-function query($db, string $sql)
+<pre tabindex="0"><code class="language-php"><span class="hl-comment">/**</span>
+<span class="hl-comment"> * @param resource $db</span>
+<span class="hl-comment"> * @param literal-string $sql</span>
+<span class="hl-comment"> */</span>
+<span class="hl-keyword">function</span> <span class="hl-function">query</span>(<span class="hl-variable">$db</span>, <span class="hl-keyword">string</span> <span class="hl-variable">$sql</span>)
 {
-    return oci_parse($db, $sql);
+    <span class="hl-keyword">return</span> <span class="hl-function">oci_parse</span>(<span class="hl-variable">$db</span>, <span class="hl-variable">$sql</span>);
 }
 </code></pre>
 <p>Now PHPStan checks each caller: literal SQL passes, and a joined string is reported where it is joined, as <code>argument.type</code> (&quot;expects literal-string&quot;).</p>
 <h3 id="type-the-connection-or-the-ban-cannot-see-it">Type the connection, or the ban cannot see <span class="docs-heading-tail"><span>it</span><a class="docs-heading-link" aria-label="Link to this section" href="#type-the-connection-or-the-ban-cannot-see-it">#</a></span></h3>
 <p>The ban knows <code>PDO::query()</code> from any other <code>query()</code> by the type of the object it is called on. A connection PHPStan cannot type, such as a <code>global $db</code> handed out by an old include or an untyped static property, is <code>mixed</code>, and a joined query on it passes without a word:</p>
-<pre tabindex="0"><code class="language-php">global $db;
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">global</span> <span class="hl-variable">$db</span>;
 
-$db-&gt;query('SELECT * FROM people WHERE person_id = ' . $id); // passes: PHPStan cannot tell $db is a PDO
+<span class="hl-variable">$db</span>-&gt;<span class="hl-function">query</span>(<span class="hl-string">'</span><span class="hl-keyword">SELECT</span> *<span class="hl-string"> </span><span class="hl-keyword">FROM</span><span class="hl-string"> people </span><span class="hl-keyword">WHERE</span><span class="hl-string"> person_id </span>=<span class="hl-string"> '</span> . <span class="hl-variable">$id</span>); <span class="hl-comment">// passes: PHPStan cannot tell $db is a PDO</span>
 </code></pre>
 <p>Name the type and the same line is reported:</p>
-<pre tabindex="0"><code class="language-php">global $db;
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">global</span> <span class="hl-variable">$db</span>;
 
-/** @var \PDO $db */
-$db-&gt;query('SELECT * FROM people WHERE person_id = ' . $id); // pinstripe.banned.joinedSql
+<span class="hl-comment">/** @var \PDO $db */</span>
+<span class="hl-variable">$db</span>-&gt;<span class="hl-function">query</span>(<span class="hl-string">'</span><span class="hl-keyword">SELECT</span> *<span class="hl-string"> </span><span class="hl-keyword">FROM</span><span class="hl-string"> people </span><span class="hl-keyword">WHERE</span><span class="hl-string"> person_id </span>=<span class="hl-string"> '</span> . <span class="hl-variable">$id</span>); <span class="hl-comment">// pinstripe.banned.joinedSql</span>
 </code></pre>
 <p>Better still, pass the connection in or keep it in a typed property (<code>private \PDO $db</code>), which level 8 asks for anyway. <code>oci_parse()</code> and the other functions need no help: a function has no receiver to type, so the ban always sees them.</p>
 <h3 id="other-ways-out">Other ways <span class="docs-heading-tail"><span>out</span><a class="docs-heading-link" aria-label="Link to this section" href="#other-ways-out">#</a></span></h3>
@@ -222,8 +222,8 @@ log it with a PSR-3 logger (Log::debug() in Laravel), or step through with Xdebu
 </code></pre>
 <h2 id="keep-one-on-purpose">Keep one on <span class="docs-heading-tail"><span>purpose</span><a class="docs-heading-link" aria-label="Link to this section" href="#keep-one-on-purpose">#</a></span></h2>
 <p>Use the ban's identifier and say why in parentheses, as with any other ignore. Every cut reports an ignore without a reason.</p>
-<pre tabindex="0"><code class="language-php">// @phpstan-ignore pinstripe.banned.varDump (CLI-only diagnostics; output goes to the operator's terminal)
-var_dump($report);
+<pre tabindex="0"><code class="language-php"><span class="hl-comment">// @phpstan-ignore pinstripe.banned.varDump (CLI-only diagnostics; output goes to the operator's terminal)</span>
+<span class="hl-function">var_dump</span>(<span class="hl-variable">$report</span>);
 </code></pre>
 <p>On an existing app, fix the banned calls rather than baselining them: each is usually one line, and a baseline would hide the next one too.</p>
 <h2 id="add-your-own">Add your <span class="docs-heading-tail"><span>own</span><a class="docs-heading-link" aria-label="Link to this section" href="#add-your-own">#</a></span></h2>

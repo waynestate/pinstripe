@@ -8,7 +8,7 @@
 <meta name="description" content="How baselines work in Pinstripe, and why they only shrink.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
 <link rel="stylesheet" href="../../docs/theme/pinstripe.css?v=d5a326ec6c">
 <link rel="alternate" type="text/markdown" href="baselines.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
@@ -45,28 +45,28 @@
 <h2 id="opt-in-first">Opt in <span class="docs-heading-tail"><span>first</span><a class="docs-heading-link" aria-label="Link to this section" href="#opt-in-first">#</a></span></h2>
 <p>A baseline is only for apps adopting Pinstripe late; new apps never set it. The app opts in from its own <code>composer.json</code>:</p>
 <pre tabindex="0"><code class="language-json">{
-    &quot;extra&quot;: {
-        &quot;pinstripe&quot;: {
-            &quot;legacy&quot;: true
+    <span class="hl-property">&quot;extra&quot;</span>: {
+        <span class="hl-property">&quot;pinstripe&quot;</span>: {
+            <span class="hl-property">&quot;legacy&quot;</span>: <span class="hl-constant">true</span>
         }
     }
 }
 </code></pre>
 <p>Every command checks the flag before it reads the baseline. Without it, <code>pinstripe-baseline</code> exits 2 and says how to add it. In a monorepo, point the command at another composer.json with <code>--composer=&lt;path&gt;</code> (default: <code>composer.json</code> in the current working directory).</p>
 <h2 id="count-the-baseline">Count the <span class="docs-heading-tail"><span>baseline</span><a class="docs-heading-link" aria-label="Link to this section" href="#count-the-baseline">#</a></span></h2>
-<pre tabindex="0"><code>vendor/bin/pinstripe-baseline count phpstan-baseline.neon
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">vendor/bin/pinstripe-baseline</span> count phpstan-baseline.neon
 </code></pre>
 <p>prints how many errors the baseline ignores: the sum of each entry's <code>count</code>, 1 when <code>count</code> is absent.</p>
 <h2 id="check-against-a-limit">Check against a <span class="docs-heading-tail"><span>limit</span><a class="docs-heading-link" aria-label="Link to this section" href="#check-against-a-limit">#</a></span></h2>
-<pre tabindex="0"><code>vendor/bin/pinstripe-baseline check --max=42 phpstan-baseline.neon
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">vendor/bin/pinstripe-baseline</span> check <span class="hl-attribute">--max=42</span> phpstan-baseline.neon
 </code></pre>
 <p>exits 1 with <code>baseline grew: N errors, the most allowed is M</code> when the count is above the limit, 0 otherwise.</p>
 <h2 id="check-against-the-target-branch">Check against the target <span class="docs-heading-tail"><span>branch</span><a class="docs-heading-link" aria-label="Link to this section" href="#check-against-the-target-branch">#</a></span></h2>
 <p>To compare with the target branch instead of a fixed number, pass a git ref:</p>
-<pre tabindex="0"><code>vendor/bin/pinstripe-baseline check --against=origin/main phpstan-baseline.neon
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">vendor/bin/pinstripe-baseline</span> check <span class="hl-attribute">--against=origin/main</span> phpstan-baseline.neon
 </code></pre>
 <p>In GitLab CI the merge request's base SHA is already in the environment:</p>
-<pre tabindex="0"><code>vendor/bin/pinstripe-baseline check --against=$CI_MERGE_REQUEST_DIFF_BASE_SHA phpstan-baseline.neon
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">vendor/bin/pinstripe-baseline</span> check <span class="hl-attribute">--against=</span><span class="hl-variable">$CI_MERGE_REQUEST_DIFF_BASE_SHA</span> phpstan-baseline.neon
 </code></pre>
 <h2 id="update-notice">Update <span class="docs-heading-tail"><span>notice</span><a class="docs-heading-link" aria-label="Link to this section" href="#update-notice">#</a></span></h2>
 <p>After <code>count</code> and <code>check</code> finish, the command prints one line on stderr when a newer stable release of Pinstripe

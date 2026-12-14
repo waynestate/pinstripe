@@ -8,7 +8,7 @@
 <meta name="description" content="How to adopt Pinstripe on an existing app, and why ignore comments must say why.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
 <link rel="stylesheet" href="../../docs/theme/pinstripe.css?v=d5a326ec6c">
 <link rel="alternate" type="text/markdown" href="adopting.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
@@ -48,10 +48,10 @@
 <p>When the app bundles a third-party library in its own tree (a PDF or spreadsheet library copied in years ago), point Pint at your own folders instead of the whole app, for example <code>pint --test --config vendor/waynestate/pinstripe/pint/per.json src public</code>. Restyling a library you do not maintain makes every later update of it a conflict, and very large generated files, such as a PDF library's font maps, can keep Pint busy for many minutes.</p>
 <h2 id="ignore-comments-must-say-why">Ignore comments must say <span class="docs-heading-tail"><span>why</span><a class="docs-heading-link" aria-label="Link to this section" href="#ignore-comments-must-say-why">#</a></span></h2>
 <p>Every cut sets <code>reportIgnoresWithoutComments</code> and <code>reportUnmatchedIgnoredErrors</code>, so the preset reports an <code>@phpstan-ignore</code> that has no comment in parentheses and one whose identifier no longer matches an error on that line. The correct form keeps the reason and the exit plan on the same line:</p>
-<pre tabindex="0"><code class="language-php">public function name(?string $v): string
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">public function</span> <span class="hl-function">name</span>(?<span class="hl-keyword">string</span> <span class="hl-variable">$v</span>): <span class="hl-keyword">string</span>
 {
-    // @phpstan-ignore return.type (why this is safe, and the plan to remove it)
-    return $v;
+    <span class="hl-comment">// @phpstan-ignore return.type (why this is safe, and the plan to remove it)</span>
+    <span class="hl-keyword">return</span> <span class="hl-variable">$v</span>;
 }
 </code></pre>
 <p>Pinstripe tests all three cases: the bare ignore fails, the unmatched ignore fails, and the commented one passes.</p>

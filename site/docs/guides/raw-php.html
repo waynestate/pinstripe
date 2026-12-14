@@ -8,7 +8,7 @@
 <meta name="description" content="Use the Pinstripe presets in a raw PHP app, including Pint and PHPStan findings in the merge request.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
 <link rel="stylesheet" href="../../docs/theme/pinstripe.css?v=d5a326ec6c">
 <link rel="alternate" type="text/markdown" href="raw-php.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
@@ -44,14 +44,14 @@
 <h2 id="add-the-dependency">Add the <span class="docs-heading-tail"><span>dependency</span><a class="docs-heading-link" aria-label="Link to this section" href="#add-the-dependency">#</a></span></h2>
 <p>Add Pinstripe as a dev dependency:</p>
 <!-- docs-test: skip runs in the app, not in this repo -->
-<pre tabindex="0"><code class="language-bash">composer config allow-plugins.phpstan/extension-installer true
-composer require --dev waynestate/pinstripe:^1.0
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">composer</span> config allow-plugins.phpstan/extension-installer <span class="hl-constant">true</span>
+<span class="hl-function">composer</span> require <span class="hl-attribute">--dev</span> waynestate/pinstripe:^1.0
 </code></pre>
 <p>Pinstripe loads its PHPStan rules through <code>phpstan/extension-installer</code>, and Composer will not ask when it cannot prompt.
 If Composer stops because a package your app already locks (often an older PHPStan) does not fit, run the same <code>composer require</code> again with <code>-W</code>, as Composer suggests, so it may update that package too.</p>
 <p><code>^1.0</code> gets you 1.1.0, the current release, with every <a href="../reference/banned-calls.html">banned call</a>. Packagist reads the GitHub mirror, which can trail a release by a while. If Composer says it cannot find a 0.4 version, point it at the canonical repository first (it asks for your git.wayne.edu sign-in), then run the <code>composer require</code> again:</p>
 <!-- docs-test: skip runs in the app, not in this repo -->
-<pre tabindex="0"><code class="language-bash">composer config repositories.pinstripe vcs https://git.wayne.edu/enterprise-apps/pinstripe.git
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">composer</span> config repositories.pinstripe vcs https://git.wayne.edu/enterprise-apps/pinstripe.git
 </code></pre>
 <p>The npm package, <code>@waynestate/pinstripe</code>, is staged by a tag-only workflow on the mirror and approved by an owner after each tag; <code>npm view @waynestate/pinstripe version</code> shows where it is. The ESLint and Prettier presets have not changed since 0.1.4, so any version from 0.1.4 up is today's cut.</p>
 <h2 id="point-phpstan-at-the-raw-config">Point PHPStan at the raw <span class="docs-heading-tail"><span>config</span><a class="docs-heading-link" aria-label="Link to this section" href="#point-phpstan-at-the-raw-config">#</a></span></h2>
@@ -60,16 +60,16 @@ If Composer stops because a package your app already locks (often an older PHPSt
     - vendor/waynestate/pinstripe/phpstan/raw.neon
 
 parameters:
-    paths:
+<span class="hl-tag">    </span>paths:
         - app
 </code></pre>
 <h2 id="add-composer-scripts">Add Composer <span class="docs-heading-tail"><span>scripts</span><a class="docs-heading-link" aria-label="Link to this section" href="#add-composer-scripts">#</a></span></h2>
 <p>Add Composer scripts that run on every OS:</p>
 <pre tabindex="0"><code class="language-json">{
-    &quot;scripts&quot;: {
-        &quot;lint&quot;: &quot;pint --test --config vendor/waynestate/pinstripe/pint/per.json&quot;,
-        &quot;fix&quot;: &quot;pint --config vendor/waynestate/pinstripe/pint/per.json&quot;,
-        &quot;analyse&quot;: &quot;phpstan analyse&quot;
+    <span class="hl-property">&quot;scripts&quot;</span>: {
+        <span class="hl-property">&quot;lint&quot;</span>: <span class="hl-string">&quot;pint --test --config vendor/waynestate/pinstripe/pint/per.json&quot;</span>,
+        <span class="hl-property">&quot;fix&quot;</span>: <span class="hl-string">&quot;pint --config vendor/waynestate/pinstripe/pint/per.json&quot;</span>,
+        <span class="hl-property">&quot;analyse&quot;</span>: <span class="hl-string">&quot;phpstan analyse&quot;</span>
     }
 }
 </code></pre>
@@ -86,38 +86,38 @@ instead): the
 <h2 id="show-pint-findings-in-the-merge-request">Show Pint findings in the merge <span class="docs-heading-tail"><span>request</span><a class="docs-heading-link" aria-label="Link to this section" href="#show-pint-findings-in-the-merge-request">#</a></span></h2>
 <p>Add a second script that writes the report to a file:</p>
 <pre tabindex="0"><code class="language-json">{
-    &quot;scripts&quot;: {
-        &quot;lint:gitlab&quot;: &quot;pint --test --config vendor/waynestate/pinstripe/pint/per.json --format=gitlab &gt; pint-codequality.json&quot;
+    <span class="hl-property">&quot;scripts&quot;</span>: {
+        <span class="hl-property">&quot;lint:gitlab&quot;</span>: <span class="hl-string">&quot;pint --test --config vendor/waynestate/pinstripe/pint/per.json --format=gitlab &gt; pint-codequality.json&quot;</span>
     }
 }
 </code></pre>
 <p>Point GitLab at the artifact, and keep it when the job fails, which is exactly when it has something to show:</p>
-<pre tabindex="0"><code class="language-yaml">artifacts:
-    when: always
-    reports:
-        codequality: pint-codequality.json
+<pre tabindex="0"><code class="language-yaml"><span class="hl-property">artifacts</span>:
+    <span class="hl-property">when</span>: always
+    <span class="hl-property">reports</span>:
+        <span class="hl-property">codequality</span>: pint-codequality.json
 </code></pre>
 <p><code>--format=gitlab</code> writes GitLab's Code Quality JSON and <code>[]</code> when the code is clean, and Pinstripe tests both. Chalk marks wash out; these findings stay pinned to the merge request.</p>
 <h2 id="show-phpstan-findings-in-the-merge-request">Show PHPStan findings in the merge <span class="docs-heading-tail"><span>request</span><a class="docs-heading-link" aria-label="Link to this section" href="#show-phpstan-findings-in-the-merge-request">#</a></span></h2>
 <p>PHPStan writes the same report with its own <code>gitlab</code> error format:</p>
 <pre tabindex="0"><code class="language-json">{
-    &quot;scripts&quot;: {
-        &quot;analyse:gitlab&quot;: &quot;phpstan analyse --no-progress --error-format=gitlab &gt; phpstan-codequality.json&quot;
+    <span class="hl-property">&quot;scripts&quot;</span>: {
+        <span class="hl-property">&quot;analyse:gitlab&quot;</span>: <span class="hl-string">&quot;phpstan analyse --no-progress --error-format=gitlab &gt; phpstan-codequality.json&quot;</span>
     }
 }
 </code></pre>
-<pre tabindex="0"><code class="language-yaml">artifacts:
-    when: always
-    reports:
-        codequality: phpstan-codequality.json
+<pre tabindex="0"><code class="language-yaml"><span class="hl-property">artifacts</span>:
+    <span class="hl-property">when</span>: always
+    <span class="hl-property">reports</span>:
+        <span class="hl-property">codequality</span>: phpstan-codequality.json
 </code></pre>
 <p>Each finding carries its identifier (<code>pinstripe.banned.joinedSql</code>, <code>argument.type</code>) as the check name. Pinstripe tests both sides: the raw preset turns the null bug fixture into a non-empty report and the clean fixture into <code>[]</code>.</p>
 <h2 id="keep-secrets-out-of-the-phpstan-cache">Keep secrets out of the PHPStan <span class="docs-heading-tail"><span>cache</span><a class="docs-heading-link" aria-label="Link to this section" href="#keep-secrets-out-of-the-phpstan-cache">#</a></span></h2>
 <p>PHPStan 2.3.x compiles the whole process environment into its DI container cache file under its tmp dir, and no config option, CLI flag or env var turns that off. A developer who exported a git.wayne.edu token and ran <code>composer analyse</code> had the token written in plain text under <code>/tmp/phpstan</code>. Pinstripe ships <code>pinstripe-phpstan</code>, one PHP command that runs on every OS, which runs PHPStan with every secret-looking variable removed: any name containing TOKEN, SECRET, PASSWORD, PASSWD, CREDENTIAL, PRIVATE or AUTH, or ending in KEY or containing <code>_KEY</code>. Everything else passes through untouched, so the analysis sees the same environment, minus the secrets.</p>
 <p>Point the script at the wrapper, keeping any flags:</p>
 <pre tabindex="0"><code class="language-json">{
-    &quot;scripts&quot;: {
-        &quot;analyse&quot;: &quot;pinstripe-phpstan analyse&quot;
+    <span class="hl-property">&quot;scripts&quot;</span>: {
+        <span class="hl-property">&quot;analyse&quot;</span>: <span class="hl-string">&quot;pinstripe-phpstan analyse&quot;</span>
     }
 }
 </code></pre>

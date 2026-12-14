@@ -30,7 +30,7 @@ Every command checks the flag before it reads the baseline. Without it, `pinstri
 
 ## Count the baseline [#](https://pinstripe.apps.wayne.edu/docs/guides/baselines.html#count-the-baseline)
 
-```
+```sh
 vendor/bin/pinstripe-baseline count phpstan-baseline.neon
 ```
 
@@ -38,7 +38,7 @@ prints how many errors the baseline ignores: the sum of each entry's `count`, 1 
 
 ## Check against a limit [#](https://pinstripe.apps.wayne.edu/docs/guides/baselines.html#check-against-a-limit)
 
-```
+```sh
 vendor/bin/pinstripe-baseline check --max=42 phpstan-baseline.neon
 ```
 
@@ -48,13 +48,13 @@ exits 1 with `baseline grew: N errors, the most allowed is M` when the count is 
 
 To compare with the target branch instead of a fixed number, pass a git ref:
 
-```
+```sh
 vendor/bin/pinstripe-baseline check --against=origin/main phpstan-baseline.neon
 ```
 
 In GitLab CI the merge request's base SHA is already in the environment:
 
-```
+```sh
 vendor/bin/pinstripe-baseline check --against=$CI_MERGE_REQUEST_DIFF_BASE_SHA phpstan-baseline.neon
 ```
 

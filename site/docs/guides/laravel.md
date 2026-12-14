@@ -14,7 +14,7 @@ This guide shows how to point a Laravel app at Pinstripe's shared presets for Pi
 
 Add Pinstripe and Larastan as dev dependencies:
 
-```
+```sh
 composer config allow-plugins.phpstan/extension-installer true
 composer require --dev waynestate/pinstripe:^1.0 larastan/larastan
 ```

@@ -8,7 +8,7 @@
 <meta name="description" content="How to require declare(strict_types=1) with the Pinstripe presets.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
 <link rel="stylesheet" href="../../docs/theme/pinstripe.css?v=d5a326ec6c">
 <link rel="alternate" type="text/markdown" href="strict-types.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
@@ -44,9 +44,9 @@
 <h2 id="point-the-scripts-at-the-strict-preset">Point the scripts at the strict <span class="docs-heading-tail"><span>preset</span><a class="docs-heading-link" aria-label="Link to this section" href="#point-the-scripts-at-the-strict-preset">#</a></span></h2>
 <p>Opt-in. Point <code>composer lint</code> and <code>composer fix</code> at the strict preset instead of <code>per.json</code>:</p>
 <pre tabindex="0"><code class="language-json">{
-    &quot;scripts&quot;: {
-        &quot;lint&quot;: &quot;pint --test --config vendor/waynestate/pinstripe/pint/per-strict.json&quot;,
-        &quot;fix&quot;: &quot;pint --config vendor/waynestate/pinstripe/pint/per-strict.json&quot;
+    <span class="hl-property">&quot;scripts&quot;</span>: {
+        <span class="hl-property">&quot;lint&quot;</span>: <span class="hl-string">&quot;pint --test --config vendor/waynestate/pinstripe/pint/per-strict.json&quot;</span>,
+        <span class="hl-property">&quot;fix&quot;</span>: <span class="hl-string">&quot;pint --config vendor/waynestate/pinstripe/pint/per-strict.json&quot;</span>
     }
 }
 </code></pre>
@@ -55,12 +55,12 @@
 <h2 id="the-careful-route-on-a-big-app">The careful route on a big <span class="docs-heading-tail"><span>app</span><a class="docs-heading-link" aria-label="Link to this section" href="#the-careful-route-on-a-big-app">#</a></span></h2>
 <p>A file that passes <code>'3'</code> to an <code>int</code> parameter works today and throws a <code>TypeError</code> the day it turns strict. On an old app, let Rector declare strict types only where nothing changes. <code>rector/strict-types.php</code> runs Rector's <code>SafeDeclareStrictTypesRector</code> and nothing else: it reads every call, attribute, return and property assignment in a file, and declares strict types only when none of them leans on PHP's type juggling. The other files are left for a later run.</p>
 <p>Keep it in a config of its own, so its diff is only declarations and lands in a commit of its own:</p>
-<pre tabindex="0"><code class="language-php">&lt;?php
+<pre tabindex="0"><code class="language-php">&lt;?<span class="hl-constant">php</span>
 
-// rector-strict-types.php
-$strict = require __DIR__ . '/vendor/waynestate/pinstripe/rector/strict-types.php';
+<span class="hl-comment">// rector-strict-types.php</span>
+<span class="hl-variable">$strict</span> = <span class="hl-keyword">require</span> <span class="hl-constant">__DIR__</span> . <span class="hl-string">'/vendor/waynestate/pinstripe/rector/strict-types.php'</span>;
 
-return $strict-&gt;withPaths([__DIR__ . '/src']);
+<span class="hl-keyword">return</span> <span class="hl-variable">$strict</span>-&gt;<span class="hl-function">withPaths</span>([<span class="hl-constant">__DIR__</span> . <span class="hl-string">'/src'</span>]);
 </code></pre>
 <p>Then:</p>
 <ol>
