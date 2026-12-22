@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "fc521598b8b1df2de44ec48cc2b9670b",
+    "content-hash": "964554fcc01e7527f1425e0c68e46d37",
     "packages": [
         {
             "name": "laravel/pint",

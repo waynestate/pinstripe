@@ -76,7 +76,15 @@
         "allow-plugins": {
             "phpstan/extension-installer": true
         },
-        "process-timeout": 900
+        "process-timeout": 900,
+        "policy": {
+            "cooldown": {
+                "period": "3 days",
+                "ignore": [
+                    "waynestate/*"
+                ]
+            }
+        }
     },
     "extra": {
         "proctor": {
